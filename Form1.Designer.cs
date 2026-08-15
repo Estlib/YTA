@@ -64,10 +64,13 @@ namespace YTA
             btnLogOut = new Button();
             btnLogin = new Button();
             calendarTab = new TabPage();
+            tabControl3 = new TabControl();
+            tabPage1 = new TabPage();
             btnRefreshCalendar = new Button();
-            scheduledEntries = new FlowLayoutPanel();
             label1 = new Label();
             scheduleCalendar = new MonthCalendar();
+            scheduledEntries = new FlowLayoutPanel();
+            tabPage2 = new TabPage();
             newEntryTab = new TabPage();
             label18 = new Label();
             cboxWhichPrefab = new ComboBox();
@@ -151,12 +154,16 @@ namespace YTA
             richTextBox1 = new RichTextBox();
             uploadTicker = new System.Windows.Forms.Timer(components);
             trayIcon = new NotifyIcon(components);
+            fboxUpcoming = new FlowLayoutPanel();
             tabControl1.SuspendLayout();
             loginTab.SuspendLayout();
             groupBox3.SuspendLayout();
             loggedInInfo.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)avatarBigImage).BeginInit();
             calendarTab.SuspendLayout();
+            tabControl3.SuspendLayout();
+            tabPage1.SuspendLayout();
+            tabPage2.SuspendLayout();
             newEntryTab.SuspendLayout();
             prefabTab.SuspendLayout();
             tabControl2.SuspendLayout();
@@ -382,10 +389,7 @@ namespace YTA
             // 
             // calendarTab
             // 
-            calendarTab.Controls.Add(btnRefreshCalendar);
-            calendarTab.Controls.Add(scheduledEntries);
-            calendarTab.Controls.Add(label1);
-            calendarTab.Controls.Add(scheduleCalendar);
+            calendarTab.Controls.Add(tabControl3);
             calendarTab.Location = new Point(4, 24);
             calendarTab.Name = "calendarTab";
             calendarTab.Padding = new Padding(3);
@@ -394,24 +398,39 @@ namespace YTA
             calendarTab.Text = "Calendar";
             calendarTab.UseVisualStyleBackColor = true;
             // 
+            // tabControl3
+            // 
+            tabControl3.Controls.Add(tabPage1);
+            tabControl3.Controls.Add(tabPage2);
+            tabControl3.Location = new Point(6, 6);
+            tabControl3.Name = "tabControl3";
+            tabControl3.SelectedIndex = 0;
+            tabControl3.Size = new Size(756, 386);
+            tabControl3.TabIndex = 5;
+            // 
+            // tabPage1
+            // 
+            tabPage1.Controls.Add(btnRefreshCalendar);
+            tabPage1.Controls.Add(label1);
+            tabPage1.Controls.Add(scheduleCalendar);
+            tabPage1.Controls.Add(scheduledEntries);
+            tabPage1.Location = new Point(4, 24);
+            tabPage1.Name = "tabPage1";
+            tabPage1.Padding = new Padding(3);
+            tabPage1.Size = new Size(748, 358);
+            tabPage1.TabIndex = 0;
+            tabPage1.Text = "By day";
+            tabPage1.UseVisualStyleBackColor = true;
+            // 
             // btnRefreshCalendar
             // 
-            btnRefreshCalendar.Location = new Point(9, 369);
+            btnRefreshCalendar.Location = new Point(9, 329);
             btnRefreshCalendar.Name = "btnRefreshCalendar";
             btnRefreshCalendar.Size = new Size(157, 23);
             btnRefreshCalendar.TabIndex = 4;
             btnRefreshCalendar.Text = "Refresh";
             btnRefreshCalendar.UseVisualStyleBackColor = true;
             btnRefreshCalendar.Click += btnRefreshCalendar_Click;
-            // 
-            // scheduledEntries
-            // 
-            scheduledEntries.AutoScroll = true;
-            scheduledEntries.Location = new Point(172, 6);
-            scheduledEntries.Name = "scheduledEntries";
-            scheduledEntries.Size = new Size(590, 386);
-            scheduledEntries.TabIndex = 2;
-            scheduledEntries.Paint += scheduledEntries_Paint;
             // 
             // label1
             // 
@@ -425,10 +444,30 @@ namespace YTA
             // scheduleCalendar
             // 
             scheduleCalendar.CalendarDimensions = new Size(1, 2);
-            scheduleCalendar.Location = new Point(9, 27);
+            scheduleCalendar.Location = new Point(9, 21);
             scheduleCalendar.Name = "scheduleCalendar";
             scheduleCalendar.TabIndex = 0;
             scheduleCalendar.DateChanged += scheduleCalendar_DateChanged;
+            // 
+            // scheduledEntries
+            // 
+            scheduledEntries.AutoScroll = true;
+            scheduledEntries.Location = new Point(172, 6);
+            scheduledEntries.Name = "scheduledEntries";
+            scheduledEntries.Size = new Size(590, 346);
+            scheduledEntries.TabIndex = 2;
+            scheduledEntries.Paint += scheduledEntries_Paint;
+            // 
+            // tabPage2
+            // 
+            tabPage2.Controls.Add(fboxUpcoming);
+            tabPage2.Location = new Point(4, 24);
+            tabPage2.Name = "tabPage2";
+            tabPage2.Padding = new Padding(3);
+            tabPage2.Size = new Size(748, 358);
+            tabPage2.TabIndex = 1;
+            tabPage2.Text = "Upcoming";
+            tabPage2.UseVisualStyleBackColor = true;
             // 
             // newEntryTab
             // 
@@ -1280,6 +1319,14 @@ namespace YTA
             trayIcon.Visible = true;
             trayIcon.DoubleClick += trayIcon_DoubleClick;
             // 
+            // fboxUpcoming
+            // 
+            fboxUpcoming.Location = new Point(0, 0);
+            fboxUpcoming.Name = "fboxUpcoming";
+            fboxUpcoming.Size = new Size(748, 358);
+            fboxUpcoming.TabIndex = 0;
+            fboxUpcoming.Paint += flowLayoutPanel1_Paint;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -1302,7 +1349,10 @@ namespace YTA
             loggedInInfo.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)avatarBigImage).EndInit();
             calendarTab.ResumeLayout(false);
-            calendarTab.PerformLayout();
+            tabControl3.ResumeLayout(false);
+            tabPage1.ResumeLayout(false);
+            tabPage1.PerformLayout();
+            tabPage2.ResumeLayout(false);
             newEntryTab.ResumeLayout(false);
             newEntryTab.PerformLayout();
             prefabTab.ResumeLayout(false);
@@ -1432,5 +1482,9 @@ namespace YTA
         private TextBox tboxPrefabName;
         private Label label22;
         private Button btnDeletePrefab;
+        private TabControl tabControl3;
+        private TabPage tabPage1;
+        private TabPage tabPage2;
+        private FlowLayoutPanel fboxUpcoming;
     }
 }

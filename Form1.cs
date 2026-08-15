@@ -47,6 +47,7 @@ namespace YTA
             SetupTicker();
             LoadPrefabs();
             Settingsetter();
+            SetupUpcomingView();
         }
 
         private void Settingsetter()
@@ -885,6 +886,7 @@ namespace YTA
             if (tabControl1.SelectedTab == calendarTab)
             {
                 RefreshCalendarData();
+                RefreshUpcomingView();
             }
             if (tabControl1.SelectedTab == entriesTab)
             {
@@ -1249,7 +1251,7 @@ namespace YTA
             }
             List<YTPlaylist> selectedLists = FindSelectedLists(fboxLists_PF);
             Prefab changedPrefab = new Prefab();
-            changedPrefab.PrefabName = tboxVideoTitle_PF.Text;
+            changedPrefab.PrefabName = tboxPrefabName.Text;
             changedPrefab.Title = tboxVideoTitle_PF.Text;
             changedPrefab.Description = tboxDescription_PF.Text;
             changedPrefab.VideoTags = tboxTags_PF.Text;
@@ -1606,6 +1608,157 @@ namespace YTA
         private void label15_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void flowLayoutPanel1_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+        private void SetupUpcomingView()
+        {
+            fboxUpcoming.FlowDirection = FlowDirection.TopDown;
+            fboxUpcoming.WrapContents = false;
+            fboxUpcoming.AutoScroll = true;
+        }
+        private Control CreateUpcomingMonthHeader(DateTime month)
+        {
+            Label header = new Label();
+
+            header.Width = fboxUpcoming.ClientSize.Width - 25;
+            header.Height = 32;
+            header.Margin = new Padding(5, 12, 5, 3);
+
+            header.Text = month.ToString("MMMM yyyy");
+            header.Font = new Font(
+                header.Font.FontFamily,
+                12,
+                FontStyle.Bold
+            );
+
+            header.TextAlign = ContentAlignment.MiddleLeft;
+
+            return header;
+        }
+        private Control CreateUpcomingCard(YTContent entry)
+        {
+            Panel card = new Panel();
+
+            card.Width = fboxUpcoming.ClientSize.Width - 25;
+            card.Height = 78;
+            card.Margin = new Padding(5, 2, 5, 2);
+            card.BorderStyle = BorderStyle.FixedSingle;
+            card.Tag = entry;
+            card.Cursor = Cursors.Hand;
+
+            PictureBox thumbnail = new PictureBox();
+            thumbnail.Left = 4;
+            thumbnail.Top = 4;
+            thumbnail.Width = 125;
+            thumbnail.Height = 68;
+            thumbnail.SizeMode = PictureBoxSizeMode.Zoom;
+            thumbnail.BorderStyle = BorderStyle.FixedSingle;
+
+            if (!string.IsNullOrWhiteSpace(entry.LocalImagePath) &&
+                File.Exists(entry.LocalImagePath))
+            {
+                using FileStream stream = new FileStream(
+                    entry.LocalImagePath,
+                    FileMode.Open,
+                    FileAccess.Read
+                );
+
+                thumbnail.Image = Image.FromStream(stream);
+            }
+
+            Label title = new Label();
+            title.Left = 138;
+            title.Top = 5;
+            title.Width = card.Width - 145;
+            title.Height = 24;
+            title.Text = entry.Title;
+            title.Font = new Font(
+                title.Font.FontFamily,
+                10,
+                FontStyle.Bold
+            );
+            title.AutoEllipsis = true;
+
+            Label separator = new Label();
+            separator.Left = 138;
+            separator.Top = 32;
+            separator.Width = card.Width - 145;
+            separator.Height = 1;
+            separator.BorderStyle = BorderStyle.Fixed3D;
+
+            Label date = new Label();
+            date.Left = 138;
+            date.Top = 40;
+            date.Width = card.Width - 145;
+            date.Height = 24;
+            date.Text = entry.YTAHandleTime_PassedToYTAt.ToString("dd MMMM yyyy, HH:mm");
+            date.AutoEllipsis = true;
+
+            card.Controls.Add(thumbnail);
+            card.Controls.Add(title);
+            card.Controls.Add(separator);
+            card.Controls.Add(date);
+
+            card.Click += CalendarEntryCard_Click;
+            thumbnail.Click += CalendarEntryCard_Click;
+            title.Click += CalendarEntryCard_Click;
+            separator.Click += CalendarEntryCard_Click;
+            date.Click += CalendarEntryCard_Click;
+
+            return card;
+        }
+        private void RefreshUpcomingView()
+        {
+            fboxUpcoming.Controls.Clear();
+
+            DateTime from = DateTime.Now;
+            DateTime until = DateTime.Now.AddYears(1);
+
+            List<YTContent> entries = _contentController.GetRange(from, until);
+
+            // Optional: only show not-yet-uploaded entries
+            entries = entries
+                .Where(x => string.IsNullOrEmpty(x.VideoID))
+                .OrderBy(x => x.YTAHandleTime_PassedToYTAt)
+                .ToList();
+
+            if (entries.Count < 1)
+            {
+                Label empty = new Label();
+                empty.Text = "No upcoming scheduled entries.";
+                empty.AutoSize = true;
+                empty.Margin = new Padding(8);
+
+                fboxUpcoming.Controls.Add(empty);
+                return;
+            }
+
+            var grouped = entries
+                .GroupBy(x => new
+                {
+                    x.YTAHandleTime_PassedToYTAt.Year,
+                    x.YTAHandleTime_PassedToYTAt.Month
+                });
+
+            foreach (var monthGroup in grouped)
+            {
+                DateTime monthDate = new DateTime(
+                    monthGroup.Key.Year,
+                    monthGroup.Key.Month,
+                    1
+                );
+
+                fboxUpcoming.Controls.Add(CreateUpcomingMonthHeader(monthDate));
+
+                foreach (YTContent entry in monthGroup)
+                {
+                    fboxUpcoming.Controls.Add(CreateUpcomingCard(entry));
+                }
+            }
         }
     }
 }
