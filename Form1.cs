@@ -485,7 +485,12 @@ namespace YTA
             if (selectedEntry == null)
                 return;
 
-            MessageBox.Show(selectedEntry.Title);
+            EntryDetailForm details = new EntryDetailForm(selectedEntry);
+            details.ShowDialog();
+
+            RefreshCalendarData();
+            GetDataFromDB();
+            UpdateScanInfo();
         }
 
         private void GetDataFromDB()
@@ -1591,6 +1596,16 @@ namespace YTA
                 tickReminders.Text = "Reminders off.";
                 _reminders = false;
             }
+        }
+
+        private void scheduledEntries_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void label15_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

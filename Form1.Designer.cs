@@ -234,7 +234,8 @@ namespace YTA
             label15.Name = "label15";
             label15.Size = new Size(79, 15);
             label15.TabIndex = 1;
-            label15.Text = "Version: V1.04";
+            label15.Text = "Version: V1.05";
+            label15.Click += label15_Click;
             // 
             // textBox1
             // 
@@ -410,6 +411,7 @@ namespace YTA
             scheduledEntries.Name = "scheduledEntries";
             scheduledEntries.Size = new Size(590, 386);
             scheduledEntries.TabIndex = 2;
+            scheduledEntries.Paint += scheduledEntries_Paint;
             // 
             // label1
             // 
