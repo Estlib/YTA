@@ -87,11 +87,73 @@ namespace YTA.Controllers
             database.YTContents.Update(updatedEntry);
             database.SaveChanges();
         }
+        public void UpdateEntry(YTContent updateEntry, Guid id)
+        {
+            using DBConfiguration database = new DBConfiguration();
+
+            YTContent? existing = database.YTContents.FirstOrDefault(x => x.ID == id);
+
+            if (existing == null)
+            {
+                MessageBox.Show(
+                    "Cannot find existing entry.",
+                    "Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error
+                );
+
+                return;
+            }
+
+            existing.ThisMediaIs = updateEntry.ThisMediaIs;
+            existing.LocalVideoPath = updateEntry.LocalVideoPath;
+            existing.LocalImagePath = updateEntry.LocalImagePath;
+
+            existing.Title = updateEntry.Title;
+            existing.Description = updateEntry.Description;
+            existing.VideoTags = updateEntry.VideoTags;
+
+            existing.CategoryID = updateEntry.CategoryID;
+            existing.Privacy = updateEntry.Privacy;
+
+            existing.SelfDeclaredMadeForKids = updateEntry.SelfDeclaredMadeForKids;
+            existing.ContainsSyntheticMedia = updateEntry.ContainsSyntheticMedia;
+            existing.HasPaidProductPlacement = updateEntry.HasPaidProductPlacement;
+
+            existing.ListsIds = updateEntry.ListsIds;
+            existing.ListsNames = updateEntry.ListsNames;
+
+            existing.YTAHandleTime_PassedToYTAt = updateEntry.YTAHandleTime_PassedToYTAt;
+            existing.YTAHandleTime_ModifiedAt = DateTime.Now;
+
+            database.SaveChanges();
+        }
 
         public void Delete(YTContent removeThisEntry)
         {
             using DBConfiguration database = new DBConfiguration();
             database.YTContents.Remove(removeThisEntry);
+            database.SaveChanges();
+        }
+        public void Delete(Guid id)
+        {
+            using DBConfiguration database = new DBConfiguration();
+
+            YTContent? existing = database.YTContents.FirstOrDefault(x => x.ID == id);
+
+            if (existing == null)
+            {
+                MessageBox.Show(
+                    "Entry not found.",
+                    "Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error
+                );
+
+                return;
+            }
+
+            database.YTContents.Remove(existing);
             database.SaveChanges();
         }
 
@@ -143,6 +205,13 @@ namespace YTA.Controllers
                 .OrderBy(x => x.YTAHandleTime_PassedToYTAt)
                 .ToList();
 
+        }
+
+        public YTContent? GetOneByID(Guid id)
+        {
+            using DBConfiguration database = new DBConfiguration();
+
+            return database.YTContents.FirstOrDefault(x => x.ID == id);
         }
     }
 }

@@ -71,6 +71,7 @@ namespace YTA
             scheduleCalendar = new MonthCalendar();
             scheduledEntries = new FlowLayoutPanel();
             tabPage2 = new TabPage();
+            fboxUpcoming = new FlowLayoutPanel();
             newEntryTab = new TabPage();
             label18 = new Label();
             cboxWhichPrefab = new ComboBox();
@@ -154,7 +155,6 @@ namespace YTA
             richTextBox1 = new RichTextBox();
             uploadTicker = new System.Windows.Forms.Timer(components);
             trayIcon = new NotifyIcon(components);
-            fboxUpcoming = new FlowLayoutPanel();
             tabControl1.SuspendLayout();
             loginTab.SuspendLayout();
             groupBox3.SuspendLayout();
@@ -469,6 +469,14 @@ namespace YTA
             tabPage2.Text = "Upcoming";
             tabPage2.UseVisualStyleBackColor = true;
             // 
+            // fboxUpcoming
+            // 
+            fboxUpcoming.Location = new Point(0, 0);
+            fboxUpcoming.Name = "fboxUpcoming";
+            fboxUpcoming.Size = new Size(748, 358);
+            fboxUpcoming.TabIndex = 0;
+            fboxUpcoming.Paint += flowLayoutPanel1_Paint;
+            // 
             // newEntryTab
             // 
             newEntryTab.Controls.Add(label18);
@@ -495,7 +503,7 @@ namespace YTA
             newEntryTab.Name = "newEntryTab";
             newEntryTab.Size = new Size(768, 398);
             newEntryTab.TabIndex = 2;
-            newEntryTab.Text = "Add entry";
+            newEntryTab.Text = "Entry editor";
             newEntryTab.UseVisualStyleBackColor = true;
             // 
             // label18
@@ -984,6 +992,7 @@ namespace YTA
             btnCopyLink.TabIndex = 3;
             btnCopyLink.Text = "Copy Link";
             btnCopyLink.UseVisualStyleBackColor = true;
+            btnCopyLink.Click += btnCopyLink_Click;
             // 
             // btnNavigate
             // 
@@ -993,6 +1002,7 @@ namespace YTA
             btnNavigate.TabIndex = 2;
             btnNavigate.Text = "Open Link";
             btnNavigate.UseVisualStyleBackColor = true;
+            btnNavigate.Click += btnNavigate_Click;
             // 
             // btnRefreshData
             // 
@@ -1318,14 +1328,6 @@ namespace YTA
             trayIcon.Text = "YTA";
             trayIcon.Visible = true;
             trayIcon.DoubleClick += trayIcon_DoubleClick;
-            // 
-            // fboxUpcoming
-            // 
-            fboxUpcoming.Location = new Point(0, 0);
-            fboxUpcoming.Name = "fboxUpcoming";
-            fboxUpcoming.Size = new Size(748, 358);
-            fboxUpcoming.TabIndex = 0;
-            fboxUpcoming.Paint += flowLayoutPanel1_Paint;
             // 
             // Form1
             // 

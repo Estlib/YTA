@@ -10,6 +10,9 @@ namespace YTA
         private System.ComponentModel.IContainer components = null;
 
         private readonly YTContent _entry;
+        public bool EditRequested { get; private set; } = false;
+        public Guid EntryID => _entry.ID;
+        public bool DeleteRequested { get; private set; } = false;
         public EntryDetailForm(YTContent entry)
         {
             InitializeComponent();
@@ -104,6 +107,8 @@ namespace YTA
             label8 = new Label();
             btnOpenVideoFolder = new Button();
             groupBox1 = new GroupBox();
+            btnDeleteEntry = new Button();
+            btnEditEntry = new Button();
             btnCopyYoutubeLink = new Button();
             btnOpenYoutube = new Button();
             btnOpenThumbnailFolder = new Button();
@@ -293,7 +298,7 @@ namespace YTA
             // 
             // btnOpenVideoFolder
             // 
-            btnOpenVideoFolder.Location = new Point(50, 42);
+            btnOpenVideoFolder.Location = new Point(47, 22);
             btnOpenVideoFolder.Name = "btnOpenVideoFolder";
             btnOpenVideoFolder.Size = new Size(143, 23);
             btnOpenVideoFolder.TabIndex = 19;
@@ -303,6 +308,8 @@ namespace YTA
             // 
             // groupBox1
             // 
+            groupBox1.Controls.Add(btnDeleteEntry);
+            groupBox1.Controls.Add(btnEditEntry);
             groupBox1.Controls.Add(btnCopyYoutubeLink);
             groupBox1.Controls.Add(btnOpenYoutube);
             groupBox1.Controls.Add(btnOpenThumbnailFolder);
@@ -314,9 +321,29 @@ namespace YTA
             groupBox1.TabStop = false;
             groupBox1.Text = "Activities:";
             // 
+            // btnDeleteEntry
+            // 
+            btnDeleteEntry.Location = new Point(196, 80);
+            btnDeleteEntry.Name = "btnDeleteEntry";
+            btnDeleteEntry.Size = new Size(143, 23);
+            btnDeleteEntry.TabIndex = 24;
+            btnDeleteEntry.Text = "Delete entry";
+            btnDeleteEntry.UseVisualStyleBackColor = true;
+            btnDeleteEntry.Click += btnDeleteEntry_Click;
+            // 
+            // btnEditEntry
+            // 
+            btnEditEntry.Location = new Point(47, 80);
+            btnEditEntry.Name = "btnEditEntry";
+            btnEditEntry.Size = new Size(143, 23);
+            btnEditEntry.TabIndex = 23;
+            btnEditEntry.Text = "Edit entry";
+            btnEditEntry.UseVisualStyleBackColor = true;
+            btnEditEntry.Click += btnEditEntry_Click;
+            // 
             // btnCopyYoutubeLink
             // 
-            btnCopyYoutubeLink.Location = new Point(199, 71);
+            btnCopyYoutubeLink.Location = new Point(196, 51);
             btnCopyYoutubeLink.Name = "btnCopyYoutubeLink";
             btnCopyYoutubeLink.Size = new Size(143, 23);
             btnCopyYoutubeLink.TabIndex = 22;
@@ -326,7 +353,7 @@ namespace YTA
             // 
             // btnOpenYoutube
             // 
-            btnOpenYoutube.Location = new Point(199, 42);
+            btnOpenYoutube.Location = new Point(196, 22);
             btnOpenYoutube.Name = "btnOpenYoutube";
             btnOpenYoutube.Size = new Size(143, 23);
             btnOpenYoutube.TabIndex = 21;
@@ -336,7 +363,7 @@ namespace YTA
             // 
             // btnOpenThumbnailFolder
             // 
-            btnOpenThumbnailFolder.Location = new Point(50, 71);
+            btnOpenThumbnailFolder.Location = new Point(47, 51);
             btnOpenThumbnailFolder.Name = "btnOpenThumbnailFolder";
             btnOpenThumbnailFolder.Size = new Size(143, 23);
             btnOpenThumbnailFolder.TabIndex = 20;
@@ -408,5 +435,7 @@ namespace YTA
         private Button btnCopyYoutubeLink;
         private Button btnOpenYoutube;
         private Button btnOpenThumbnailFolder;
+        private Button btnDeleteEntry;
+        private Button btnEditEntry;
     }
 }

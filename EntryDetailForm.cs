@@ -92,5 +92,42 @@ namespace YTA
 
             MessageBox.Show("YouTube link copied.");
         }
+
+        private void btnEditEntry_Click(object sender, EventArgs e)
+        {
+            EditRequested = true;
+            DialogResult = DialogResult.OK;
+            Close();
+        }
+
+        private void btnDeleteEntry_Click(object sender, EventArgs e)
+        {
+            string message = "Delete this entry?\n\nThis cannot be undone.";
+
+            if (!string.IsNullOrWhiteSpace(_entry.VideoID))
+            {
+                message =
+                    "This entry has already been uploaded to YouTube.\n\n" +
+                    "Deleting it here will only remove it from YTA. " +
+                    "It will NOT delete the YouTube video.\n\n" +
+                    "Delete this local YTA entry?";
+            }
+
+            DialogResult confirm = MessageBox.Show(
+                message,
+                "Confirm delete",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning
+            );
+
+            if (confirm != DialogResult.Yes)
+            {
+                return;
+            }
+
+            DeleteRequested = true;
+            DialogResult = DialogResult.OK;
+            Close();
+        }
     }
 }

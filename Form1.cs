@@ -39,6 +39,8 @@ namespace YTA
         private bool _isOnTray = false;
         private bool _OSMSGEnable = true;
         private bool _reminders = true;
+        private Guid? _currentlyEditingEntryID = null;
+        private bool _loadingEntriesForEditor = false;
 
         public Form1()
         {
@@ -156,59 +158,174 @@ namespace YTA
         {
             GetDataFromDB();
         }
-        /// <summary>
-        /// Handles the click event of the "Add Entry" button, creating a new YouTube content entry and saving it to the
-        /// database if the input data is valid.
-        /// </summary>
-        /// <remarks>This method validates the input data, constructs a new <see cref="YTContent"/> object
-        /// with the provided details, and saves it using the content controller. If the input data is invalid, the
-        /// method exits without performing any action.</remarks>
-        /// <param name="sender">The source of the event, typically the "Add Entry" button.</param>
-        /// <param name="e">An <see cref="EventArgs"/> instance containing the event data.</param>
+
         private void btnAddEntry_Click(object sender, EventArgs e)
         {
-            List<YTPlaylist> listsVideoBelongsTo = new List<YTPlaylist>();
-            listsVideoBelongsTo = FindSelectedLists(fboxPlaylists);
-
+            List<YTPlaylist> listsVideoBelongsTo = FindSelectedLists(fboxPlaylists);
 
             bool result = ValidateModel();
-            if (result)
-            {
-                YTContent newEntry = new YTContent()
-                {
-                    ThisMediaIs = (MediaType)cboxMediaType.SelectedItem,
-                    LocalVideoPath = tboxVideopath.Text,
-                    LocalImagePath = tboxImagepath.Text,
 
-                    Title = tboxTitle.Text,
-                    Description = tboxDescription.Text,
-                    VideoTags = tboxTags.Text,
-
-                    CategoryID = cboxCategory.SelectedValue.ToString(),
-                    Privacy = (PrivacyType)cboxPrivacy.SelectedItem,
-
-                    SelfDeclaredMadeForKids = tickChild.Checked,
-                    ContainsSyntheticMedia = tickRobot.Checked,
-                    HasPaidProductPlacement = tickProduct.Checked,
-
-                    YTAHandleTime_CreatedAt = DateTime.Now,
-                    YTAHandleTime_ModifiedAt = DateTime.Now,
-                    YTAHandleTime_PassedToYTAt = dateTimePicker1.Value,
-
-                    ListsIds = string.Join(",", listsVideoBelongsTo.Select(x => x.ListID)),
-                    ListsNames = string.Join(", ", listsVideoBelongsTo.Select(x => x.ListName)),
-                };
-                _contentController.Create(newEntry);
-                string title = "Infos";
-                string message = "Attempting save.";
-                var result2 = MessageBox.Show(message, title, MessageBoxButtons.OK, MessageBoxIcon.Information);
-                GetDataFromDB();
-            }
-            else
+            if (result == false)
             {
                 return;
             }
+
+            YTContent entryData = new YTContent()
+            {
+                ThisMediaIs = (MediaType)cboxMediaType.SelectedItem,
+                LocalVideoPath = tboxVideopath.Text,
+                LocalImagePath = tboxImagepath.Text,
+
+                Title = tboxTitle.Text,
+                Description = tboxDescription.Text,
+                VideoTags = tboxTags.Text,
+
+                CategoryID = cboxCategory.SelectedValue.ToString(),
+                Privacy = (PrivacyType)cboxPrivacy.SelectedItem,
+
+                SelfDeclaredMadeForKids = tickChild.Checked,
+                ContainsSyntheticMedia = tickRobot.Checked,
+                HasPaidProductPlacement = tickProduct.Checked,
+
+                YTAHandleTime_ModifiedAt = DateTime.Now,
+                YTAHandleTime_PassedToYTAt = dateTimePicker1.Value,
+
+                ListsIds = string.Join(",", listsVideoBelongsTo.Select(x => x.ListID)),
+                ListsNames = string.Join(", ", listsVideoBelongsTo.Select(x => x.ListName)),
+            };
+
+            if (_currentlyEditingEntryID == null)
+            {
+                entryData.YTAHandleTime_CreatedAt = DateTime.Now;
+
+                _contentController.Create(entryData);
+
+                MessageBox.Show(
+                    "Entry created.",
+                    "Infos",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information
+                );
+            }
+            else
+            {
+                _contentController.UpdateEntry(entryData, _currentlyEditingEntryID.Value);
+
+                MessageBox.Show(
+                    "Entry updated.",
+                    "Infos",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information
+                );
+
+                _currentlyEditingEntryID = null;
+                btnAddEntry.Text = "Add entry";
+            }
+
+            GetDataFromDB();
+            RefreshCalendarData();
+            RefreshUpcomingView();
+            UpdateScanInfo();
+            ClearEntryFields();
         }
+        private void ClearEntryFields()
+        {
+            _currentlyEditingEntryID = null;
+
+            tboxVideopath.Text = "";
+            tboxImagepath.Text = "";
+
+            tboxTitle.Text = "";
+            tboxDescription.Text = "";
+            tboxTags.Text = "";
+
+            if (cboxMediaType.Items.Count > 0)
+            {
+                cboxMediaType.SelectedIndex = 0;
+            }
+
+            if (cboxPrivacy.Items.Count > 0)
+            {
+                cboxPrivacy.SelectedIndex = 0;
+            }
+
+            if (cboxCategory.Items.Count > 0)
+            {
+                cboxCategory.SelectedIndex = 0;
+            }
+
+            tickChild.Checked = false;
+            tickRobot.Checked = false;
+            tickProduct.Checked = false;
+
+            dateTimePicker1.Value = DateTime.Now;
+
+            foreach (Control card in fboxPlaylists.Controls)
+            {
+                foreach (Control child in card.Controls)
+                {
+                    if (child is CheckBox tick)
+                    {
+                        tick.Checked = false;
+                    }
+                }
+            }
+
+            btnAddEntry.Text = "Add entry";
+        }
+
+        ///// <summary>
+        ///// Handles the click event of the "Add Entry" button, creating a new YouTube content entry and saving it to the
+        ///// database if the input data is valid.
+        ///// </summary>
+        ///// <remarks>This method validates the input data, constructs a new <see cref="YTContent"/> object
+        ///// with the provided details, and saves it using the content controller. If the input data is invalid, the
+        ///// method exits without performing any action.</remarks>
+        ///// <param name="sender">The source of the event, typically the "Add Entry" button.</param>
+        ///// <param name="e">An <see cref="EventArgs"/> instance containing the event data.</param>
+        //private void btnAddEntry_Click(object sender, EventArgs e)
+        //{
+        //    List<YTPlaylist> listsVideoBelongsTo = new List<YTPlaylist>();
+        //    listsVideoBelongsTo = FindSelectedLists(fboxPlaylists);
+
+        //    bool result = ValidateModel();
+        //    if (result)
+        //    {
+        //        YTContent newEntry = new YTContent()
+        //        {
+        //            ThisMediaIs = (MediaType)cboxMediaType.SelectedItem,
+        //            LocalVideoPath = tboxVideopath.Text,
+        //            LocalImagePath = tboxImagepath.Text,
+
+        //            Title = tboxTitle.Text,
+        //            Description = tboxDescription.Text,
+        //            VideoTags = tboxTags.Text,
+
+        //            CategoryID = cboxCategory.SelectedValue.ToString(),
+        //            Privacy = (PrivacyType)cboxPrivacy.SelectedItem,
+
+        //            SelfDeclaredMadeForKids = tickChild.Checked,
+        //            ContainsSyntheticMedia = tickRobot.Checked,
+        //            HasPaidProductPlacement = tickProduct.Checked,
+
+        //            YTAHandleTime_CreatedAt = DateTime.Now,
+        //            YTAHandleTime_ModifiedAt = DateTime.Now,
+        //            YTAHandleTime_PassedToYTAt = dateTimePicker1.Value,
+
+        //            ListsIds = string.Join(",", listsVideoBelongsTo.Select(x => x.ListID)),
+        //            ListsNames = string.Join(", ", listsVideoBelongsTo.Select(x => x.ListName)),
+        //        };
+        //        _contentController.Create(newEntry);
+        //        string title = "Infos";
+        //        string message = "Attempting save.";
+        //        var result2 = MessageBox.Show(message, title, MessageBoxButtons.OK, MessageBoxIcon.Information);
+        //        GetDataFromDB();
+        //    }
+        //    else
+        //    {
+        //        return;
+        //    }
+        //}
 
         private List<YTPlaylist> FindSelectedLists(FlowLayoutPanel uiElement)
         {
@@ -347,6 +464,7 @@ namespace YTA
         private void scheduleCalendar_DateChanged(object sender, DateRangeEventArgs e)
         {
             RefreshCalendarData();
+            RefreshUpcomingView();
         }
         private async void btnUploadNow_Click(object sender, EventArgs e)
         {
@@ -489,9 +607,76 @@ namespace YTA
             EntryDetailForm details = new EntryDetailForm(selectedEntry);
             details.ShowDialog();
 
+            if (details.EditRequested)
+            {
+                LoadEntryIntoEditorByID(details.EntryID);
+                return;
+            }
+            if (details.DeleteRequested)
+            {
+                _contentController.Delete(details.EntryID);
+
+                MessageBox.Show(
+                    "Entry deleted.",
+                    "Infos",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information
+                );
+            }
+
             RefreshCalendarData();
+            RefreshUpcomingView();
             GetDataFromDB();
             UpdateScanInfo();
+        }
+        private void LoadEntryIntoEditorByID(Guid entryID)
+        {
+            YTContent? entry = _contentController.GetOneByID(entryID);
+
+            if (entry == null)
+            {
+                MessageBox.Show(
+                    "Entry not found.",
+                    "Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error
+                );
+
+                return;
+            }
+
+            _currentlyEditingEntryID = entry.ID;
+
+            LoadEntryIntoEditor(entry);
+
+            tabControl1.SelectedTab = newEntryTab; // or your renamed Entry Editor tab
+
+            btnAddEntry.Text = "Update entry"; // use your real save button name
+        }
+        private void LoadEntryIntoEditor(YTContent entry)
+        {
+            cboxMediaType.SelectedItem = entry.ThisMediaIs;
+            cboxPrivacy.SelectedItem = entry.Privacy;
+
+            tboxVideopath.Text = entry.LocalVideoPath;
+            tboxImagepath.Text = entry.LocalImagePath;
+
+            tboxTitle.Text = entry.Title;
+            tboxDescription.Text = entry.Description;
+            tboxTags.Text = entry.VideoTags;
+
+            if (!string.IsNullOrWhiteSpace(entry.CategoryID))
+            {
+                cboxCategory.SelectedValue = entry.CategoryID;
+            }
+
+            tickChild.Checked = entry.SelfDeclaredMadeForKids ?? false;
+            tickRobot.Checked = entry.ContainsSyntheticMedia ?? false;
+            tickProduct.Checked = entry.HasPaidProductPlacement ?? false;
+
+            dateTimePicker1.Value = entry.YTAHandleTime_PassedToYTAt;
+
+            TickListBoxes(fboxPlaylists, entry.ListsIds);
         }
 
         private void GetDataFromDB()
@@ -648,6 +833,7 @@ namespace YTA
         private void btnRefreshCalendar_Click(object sender, EventArgs e)
         {
             RefreshCalendarData();
+            RefreshUpcomingView();
         }
 
         private async void btnLogOut_Click(object sender, EventArgs e)
@@ -1759,6 +1945,56 @@ namespace YTA
                     fboxUpcoming.Controls.Add(CreateUpcomingCard(entry));
                 }
             }
+        }
+
+        private void btnNavigate_Click(object sender, EventArgs e)
+        {
+            YTContent? selected = dataEntryDisplay.CurrentRow?.DataBoundItem as YTContent;
+            if (selected == null)
+            {
+                string title = "Infos";
+                string message = $"Pick a thing, cant do thing without selecting a thing.";
+                var result = MessageBox.Show(message, title, MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            if (string.IsNullOrWhiteSpace(selected.VideoLink))
+            {
+                MessageBox.Show("This entry does not have a YouTube link yet.");
+                return;
+            }
+
+            OpenUrlOrPath(selected.VideoLink);
+        }
+        private void OpenUrlOrPath(string pathOrUrl)
+        {
+            ProcessStartInfo startInfo = new ProcessStartInfo
+            {
+                FileName = pathOrUrl,
+                UseShellExecute = true
+            };
+
+            Process.Start(startInfo);
+        }
+
+        private void btnCopyLink_Click(object sender, EventArgs e)
+        {
+            YTContent? selected = dataEntryDisplay.CurrentRow?.DataBoundItem as YTContent;
+            if (selected == null)
+            {
+                string title = "Infos";
+                string message = $"Pick a thing, cant do thing without selecting a thing.";
+                var result = MessageBox.Show(message, title, MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            if (string.IsNullOrWhiteSpace(selected.VideoLink))
+            {
+                MessageBox.Show("This entry does not have a YouTube link yet.");
+                return;
+            }
+
+            Clipboard.SetText(selected.VideoLink);
+
+            MessageBox.Show("YouTube link copied.");
         }
     }
 }
