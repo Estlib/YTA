@@ -7,13 +7,34 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using YTA.Controllers;
 
 namespace YTA
 {
+    /// <summary>
+    /// used by mainform to know wether it is deleting an entry, editing an entry, its not in either mode, or no mode is selected.<br/><br/>
+    /// neither is for create / details / other<br/>
+    /// modeless means a single entry is not currently displayed and a mode is not needed
+    /// </summary>
+    public enum EEMode
+    {
+        Delete,
+        Edit,
+        Neither,
+        Modeless
+    }
     public partial class newui_2 : Form
     {
+        //inject
+        private readonly ContentController _contentController = new ContentController();
+        private readonly YoutubeAPIController _youtubeAPIController = new YoutubeAPIController();
+        private readonly PrefabController _prefabController = new PrefabController();
+
         //vars
+
         // // entryeditor
+        private Guid? _currentEntryID = null; //is nullable as program doesnt load specific entry and itsid on load
+        private EEMode isMode = EEMode.Modeless;
 
 
         //ctor
@@ -40,5 +61,42 @@ namespace YTA
         }
 
         //funcs
+        private void PanelManager()
+        {
+            //do not chop this pseudocode up
+            //entry
+
+            //whenselect
+            //-setid
+            //-unlockmenuitems
+            //-loaddisplayertopanel(without buttons)
+            //-mode other
+
+            //whenedit
+            //-lockmenuitems
+            //-setid
+            //-loadeditortopanel(save,cancel)
+            //-mode edit
+
+            //whendelete
+            //-lockmenuitems
+            //-setid
+            //-loaddisplayertopanel(with delete button)
+            //-mode edit
+
+            //whenmake
+            //-unsetid
+            //-lockmenuitems
+            //-loadeditortopanel(create,cancel)
+            //-mode other
+
+            //whenexit
+            //-unlockmenuitems
+            //-unsetid
+            //-load-NEXTANY-view
+            //-mode nomode
+
+            //whenselect
+        }
     }
 }
