@@ -30,7 +30,7 @@
         {
             menuStrip1 = new MenuStrip();
             toolStripMenuItem1 = new ToolStripMenuItem();
-            mainViewToolStripMenuItem = new ToolStripMenuItem();
+            menuProgram_MainView = new ToolStripMenuItem();
             operationLogToolStripMenuItem = new ToolStripMenuItem();
             aboutToolStripMenuItem = new ToolStripMenuItem();
             helpToolStripMenuItem = new ToolStripMenuItem();
@@ -87,41 +87,42 @@
             // 
             // toolStripMenuItem1
             // 
-            toolStripMenuItem1.DropDownItems.AddRange(new ToolStripItem[] { mainViewToolStripMenuItem, operationLogToolStripMenuItem, aboutToolStripMenuItem, helpToolStripMenuItem, exitToolStripMenuItem });
+            toolStripMenuItem1.DropDownItems.AddRange(new ToolStripItem[] { menuProgram_MainView, operationLogToolStripMenuItem, aboutToolStripMenuItem, helpToolStripMenuItem, exitToolStripMenuItem });
             toolStripMenuItem1.ForeColor = Color.Black;
             toolStripMenuItem1.Name = "toolStripMenuItem1";
             toolStripMenuItem1.Size = new Size(65, 20);
             toolStripMenuItem1.Text = "Program";
             // 
-            // mainViewToolStripMenuItem
+            // menuProgram_MainView
             // 
-            mainViewToolStripMenuItem.Name = "mainViewToolStripMenuItem";
-            mainViewToolStripMenuItem.Size = new Size(147, 22);
-            mainViewToolStripMenuItem.Text = "Main View";
+            menuProgram_MainView.Name = "menuProgram_MainView";
+            menuProgram_MainView.Size = new Size(180, 22);
+            menuProgram_MainView.Text = "Main View";
+            menuProgram_MainView.Click += menuProgram_MainView_Click;
             // 
             // operationLogToolStripMenuItem
             // 
             operationLogToolStripMenuItem.Name = "operationLogToolStripMenuItem";
-            operationLogToolStripMenuItem.Size = new Size(147, 22);
+            operationLogToolStripMenuItem.Size = new Size(180, 22);
             operationLogToolStripMenuItem.Text = "Operation log";
             // 
             // aboutToolStripMenuItem
             // 
             aboutToolStripMenuItem.Name = "aboutToolStripMenuItem";
-            aboutToolStripMenuItem.Size = new Size(147, 22);
+            aboutToolStripMenuItem.Size = new Size(180, 22);
             aboutToolStripMenuItem.Text = "About";
             // 
             // helpToolStripMenuItem
             // 
             helpToolStripMenuItem.Enabled = false;
             helpToolStripMenuItem.Name = "helpToolStripMenuItem";
-            helpToolStripMenuItem.Size = new Size(147, 22);
+            helpToolStripMenuItem.Size = new Size(180, 22);
             helpToolStripMenuItem.Text = "Help";
             // 
             // exitToolStripMenuItem
             // 
             exitToolStripMenuItem.Name = "exitToolStripMenuItem";
-            exitToolStripMenuItem.Size = new Size(147, 22);
+            exitToolStripMenuItem.Size = new Size(180, 22);
             exitToolStripMenuItem.Text = "Exit";
             // 
             // accountToolStripMenuItem
@@ -435,7 +436,7 @@
         private ToolStripSeparator toolStripSeparator5;
         private ToolStripMenuItem runTickerToolStripMenuItem;
         private ToolStripMenuItem configureTickerToolStripMenuItem;
-        private ToolStripMenuItem mainViewToolStripMenuItem;
+        private ToolStripMenuItem menuProgram_MainView;
         private Panel mainPanel;
         private StatusStrip statusStrip1;
     }

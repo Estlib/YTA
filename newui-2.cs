@@ -108,8 +108,16 @@ namespace YTA
             mainPanel.Controls.Clear();
             switch (viewAction)
             {
-                case "0":
-                    
+                case "notImplemented":
+                    MessageBox.Show
+                        (
+                            "Function not implemented",
+                            "Warnings",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Information
+                        );
+                    break;
+
                 default:
                     MessageBox.Show
                         (
@@ -120,6 +128,11 @@ namespace YTA
                         );
                     break;
             }
+        }
+
+        private void menuProgram_MainView_Click(object sender, EventArgs e)
+        {
+            PanelManager("notImplemented");
         }
     }
 }
