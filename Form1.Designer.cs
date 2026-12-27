@@ -155,6 +155,7 @@ namespace YTA
             richTextBox1 = new RichTextBox();
             uploadTicker = new System.Windows.Forms.Timer(components);
             trayIcon = new NotifyIcon(components);
+            uitest = new Button();
             tabControl1.SuspendLayout();
             loginTab.SuspendLayout();
             groupBox3.SuspendLayout();
@@ -256,6 +257,7 @@ namespace YTA
             // 
             // loggedInInfo
             // 
+            loggedInInfo.Controls.Add(uitest);
             loggedInInfo.Controls.Add(channelViewCount);
             loggedInInfo.Controls.Add(label5);
             loggedInInfo.Controls.Add(channelTitleBig);
@@ -1329,6 +1331,16 @@ namespace YTA
             trayIcon.Visible = true;
             trayIcon.DoubleClick += trayIcon_DoubleClick;
             // 
+            // uitest
+            // 
+            uitest.Location = new Point(324, 357);
+            uitest.Name = "uitest";
+            uitest.Size = new Size(114, 23);
+            uitest.TabIndex = 8;
+            uitest.Text = "newuidisplay";
+            uitest.UseVisualStyleBackColor = true;
+            uitest.Click += uitest_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -1488,5 +1500,6 @@ namespace YTA
         private TabPage tabPage1;
         private TabPage tabPage2;
         private FlowLayoutPanel fboxUpcoming;
+        private Button uitest;
     }
 }

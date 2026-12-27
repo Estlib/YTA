@@ -1996,5 +1996,11 @@ namespace YTA
 
             MessageBox.Show("YouTube link copied.");
         }
+
+        private void uitest_Click(object sender, EventArgs e)
+        {
+            newui_2 form = new newui_2();
+            form.Show();
+        }
     }
 }
