@@ -61,9 +61,15 @@ namespace YTA
         }
 
         //funcs
-        private void PanelManager()
+        private void PanelManager(string viewAction)
         {
+            /*pseudo begin*/
             //do not chop this pseudocode up
+
+            //panel start
+            //-clear last
+            //-reform
+
             //entry
 
             //whenselect
@@ -96,7 +102,24 @@ namespace YTA
             //-load-NEXTANY-view
             //-mode nomode
 
-            //whenselect
+            /*pseudo end*/
+
+            //panel start
+            mainPanel.Controls.Clear();
+            switch (viewAction)
+            {
+                case "0":
+                    
+                default:
+                    MessageBox.Show
+                        (
+                            "Function not recognised",
+                            "Warnings",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Asterisk
+                        );
+                    break;
+            }
         }
     }
 }
