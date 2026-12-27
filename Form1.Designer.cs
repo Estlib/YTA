@@ -50,15 +50,6 @@ namespace YTA
             linkLabel1 = new LinkLabel();
             label15 = new Label();
             textBox1 = new TextBox();
-            loggedInInfo = new GroupBox();
-            channelViewCount = new Label();
-            label5 = new Label();
-            channelTitleBig = new Label();
-            videoCount = new Label();
-            label4 = new Label();
-            subCount = new Label();
-            label3 = new Label();
-            avatarBigImage = new PictureBox();
             labelChannelName = new Label();
             labelIsLoggedIn = new Label();
             btnLogOut = new Button();
@@ -155,12 +146,20 @@ namespace YTA
             richTextBox1 = new RichTextBox();
             uploadTicker = new System.Windows.Forms.Timer(components);
             trayIcon = new NotifyIcon(components);
+            loggedInInfo = new GroupBox();
+            label3 = new Label();
+            label4 = new Label();
+            label5 = new Label();
+            pictureBox1 = new PictureBox();
+            avatarBigImage = new PictureBox();
+            subCount = new Label();
+            videoCount = new Label();
+            channelTitleBig = new Label();
+            channelViewCount = new Label();
             uitest = new Button();
             tabControl1.SuspendLayout();
             loginTab.SuspendLayout();
             groupBox3.SuspendLayout();
-            loggedInInfo.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)avatarBigImage).BeginInit();
             calendarTab.SuspendLayout();
             tabControl3.SuspendLayout();
             tabPage1.SuspendLayout();
@@ -177,6 +176,9 @@ namespace YTA
             groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)tickerIntervalSetting).BeginInit();
             aboutTab.SuspendLayout();
+            loggedInInfo.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)avatarBigImage).BeginInit();
             SuspendLayout();
             // 
             // tabControl1
@@ -255,100 +257,6 @@ namespace YTA
             textBox1.TabIndex = 0;
             textBox1.Text = resources.GetString("textBox1.Text");
             // 
-            // loggedInInfo
-            // 
-            loggedInInfo.Controls.Add(uitest);
-            loggedInInfo.Controls.Add(channelViewCount);
-            loggedInInfo.Controls.Add(label5);
-            loggedInInfo.Controls.Add(channelTitleBig);
-            loggedInInfo.Controls.Add(videoCount);
-            loggedInInfo.Controls.Add(label4);
-            loggedInInfo.Controls.Add(subCount);
-            loggedInInfo.Controls.Add(label3);
-            loggedInInfo.Controls.Add(avatarBigImage);
-            loggedInInfo.Location = new Point(318, 6);
-            loggedInInfo.Name = "loggedInInfo";
-            loggedInInfo.Size = new Size(444, 386);
-            loggedInInfo.TabIndex = 5;
-            loggedInInfo.TabStop = false;
-            loggedInInfo.Text = "User info";
-            // 
-            // channelViewCount
-            // 
-            channelViewCount.AutoSize = true;
-            channelViewCount.Location = new Point(400, 100);
-            channelViewCount.Name = "channelViewCount";
-            channelViewCount.Size = new Size(38, 15);
-            channelViewCount.TabIndex = 7;
-            channelViewCount.Text = "count";
-            channelViewCount.TextAlign = ContentAlignment.TopRight;
-            // 
-            // label5
-            // 
-            label5.AutoSize = true;
-            label5.Location = new Point(262, 100);
-            label5.Name = "label5";
-            label5.Size = new Size(84, 15);
-            label5.TabIndex = 6;
-            label5.Text = "Channel Views";
-            // 
-            // channelTitleBig
-            // 
-            channelTitleBig.AutoSize = true;
-            channelTitleBig.Font = new Font("Segoe UI", 20.25F, FontStyle.Regular, GraphicsUnit.Point, 186);
-            channelTitleBig.Location = new Point(6, 19);
-            channelTitleBig.Name = "channelTitleBig";
-            channelTitleBig.Size = new Size(175, 37);
-            channelTitleBig.TabIndex = 5;
-            channelTitleBig.Text = "channelname";
-            // 
-            // videoCount
-            // 
-            videoCount.AutoSize = true;
-            videoCount.Location = new Point(400, 85);
-            videoCount.Name = "videoCount";
-            videoCount.Size = new Size(38, 15);
-            videoCount.TabIndex = 4;
-            videoCount.Text = "count";
-            videoCount.TextAlign = ContentAlignment.TopRight;
-            // 
-            // label4
-            // 
-            label4.AutoSize = true;
-            label4.Location = new Point(262, 85);
-            label4.Name = "label4";
-            label4.Size = new Size(42, 15);
-            label4.TabIndex = 3;
-            label4.Text = "Videos";
-            // 
-            // subCount
-            // 
-            subCount.AutoSize = true;
-            subCount.Location = new Point(400, 70);
-            subCount.Name = "subCount";
-            subCount.Size = new Size(38, 15);
-            subCount.TabIndex = 2;
-            subCount.Text = "count";
-            subCount.TextAlign = ContentAlignment.TopRight;
-            // 
-            // label3
-            // 
-            label3.AutoSize = true;
-            label3.Location = new Point(262, 70);
-            label3.Name = "label3";
-            label3.Size = new Size(67, 15);
-            label3.TabIndex = 1;
-            label3.Text = "Subscribers";
-            // 
-            // avatarBigImage
-            // 
-            avatarBigImage.Location = new Point(6, 70);
-            avatarBigImage.Name = "avatarBigImage";
-            avatarBigImage.Size = new Size(250, 250);
-            avatarBigImage.SizeMode = PictureBoxSizeMode.StretchImage;
-            avatarBigImage.TabIndex = 0;
-            avatarBigImage.TabStop = false;
-            // 
             // labelChannelName
             // 
             labelChannelName.AutoSize = true;
@@ -413,7 +321,6 @@ namespace YTA
             // tabPage1
             // 
             tabPage1.Controls.Add(btnRefreshCalendar);
-            tabPage1.Controls.Add(label1);
             tabPage1.Controls.Add(scheduleCalendar);
             tabPage1.Controls.Add(scheduledEntries);
             tabPage1.Location = new Point(4, 24);
@@ -437,11 +344,12 @@ namespace YTA
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(9, 6);
+            label1.Location = new Point(400, 100);
             label1.Name = "label1";
-            label1.Size = new Size(63, 15);
-            label1.TabIndex = 1;
-            label1.Text = "Select day:";
+            label1.Size = new Size(38, 15);
+            label1.TabIndex = 7;
+            label1.Text = "count";
+            label1.TextAlign = ContentAlignment.TopRight;
             // 
             // scheduleCalendar
             // 
@@ -492,7 +400,6 @@ namespace YTA
             newEntryTab.Controls.Add(tickRobot);
             newEntryTab.Controls.Add(tickChild);
             newEntryTab.Controls.Add(cboxPrivacy);
-            newEntryTab.Controls.Add(label2);
             newEntryTab.Controls.Add(tboxTags);
             newEntryTab.Controls.Add(tboxDescription);
             newEntryTab.Controls.Add(tboxTitle);
@@ -614,11 +521,11 @@ namespace YTA
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(3, 122);
+            label2.Location = new Point(262, 100);
             label2.Name = "label2";
-            label2.Size = new Size(71, 15);
-            label2.TabIndex = 8;
-            label2.Text = "Category id:";
+            label2.Size = new Size(84, 15);
+            label2.TabIndex = 6;
+            label2.Text = "Channel Views";
             // 
             // tboxTags
             // 
@@ -1050,7 +957,6 @@ namespace YTA
             groupBox2.Controls.Add(label10);
             groupBox2.Controls.Add(tboxWhenLastScan);
             groupBox2.Controls.Add(tboxNextScanTime);
-            groupBox2.Controls.Add(label7);
             groupBox2.Location = new Point(13, 14);
             groupBox2.Name = "groupBox2";
             groupBox2.Size = new Size(458, 104);
@@ -1103,11 +1009,11 @@ namespace YTA
             // label7
             // 
             label7.AutoSize = true;
-            label7.Location = new Point(6, 48);
+            label7.Location = new Point(262, 70);
             label7.Name = "label7";
-            label7.Size = new Size(181, 15);
-            label7.TabIndex = 2;
-            label7.Text = "Next upload cycle happening in: ";
+            label7.Size = new Size(67, 15);
+            label7.TabIndex = 1;
+            label7.Text = "Subscribers";
             // 
             // groupBox1
             // 
@@ -1119,10 +1025,8 @@ namespace YTA
             groupBox1.Controls.Add(tickTrayMinimizeSetting);
             groupBox1.Controls.Add(label13);
             groupBox1.Controls.Add(checkBox3);
-            groupBox1.Controls.Add(button1);
             groupBox1.Controls.Add(label12);
             groupBox1.Controls.Add(tickBubbles);
-            groupBox1.Controls.Add(label6);
             groupBox1.Controls.Add(tickerIntervalSetting);
             groupBox1.Controls.Add(label8);
             groupBox1.Controls.Add(tickerOnOff);
@@ -1216,11 +1120,11 @@ namespace YTA
             // button1
             // 
             button1.Enabled = false;
-            button1.Location = new Point(308, 95);
+            button1.Location = new Point(324, 357);
             button1.Name = "button1";
-            button1.Size = new Size(144, 23);
+            button1.Size = new Size(114, 23);
             button1.TabIndex = 8;
-            button1.Text = "Configure Notifications";
+            button1.Text = "newuidisplay";
             button1.UseVisualStyleBackColor = true;
             // 
             // label12
@@ -1246,11 +1150,12 @@ namespace YTA
             // label6
             // 
             label6.AutoSize = true;
-            label6.Location = new Point(6, 19);
+            label6.Location = new Point(400, 70);
             label6.Name = "label6";
-            label6.Size = new Size(302, 15);
-            label6.TabIndex = 0;
-            label6.Text = "Check for content to be uploaded after every X minutes:";
+            label6.Size = new Size(38, 15);
+            label6.TabIndex = 2;
+            label6.Text = "count";
+            label6.TextAlign = ContentAlignment.TopRight;
             // 
             // tickerIntervalSetting
             // 
@@ -1331,6 +1236,111 @@ namespace YTA
             trayIcon.Visible = true;
             trayIcon.DoubleClick += trayIcon_DoubleClick;
             // 
+            // loggedInInfo
+            // 
+            loggedInInfo.Controls.Add(uitest);
+            loggedInInfo.Controls.Add(channelViewCount);
+            loggedInInfo.Controls.Add(label5);
+            loggedInInfo.Controls.Add(channelTitleBig);
+            loggedInInfo.Controls.Add(videoCount);
+            loggedInInfo.Controls.Add(label4);
+            loggedInInfo.Controls.Add(subCount);
+            loggedInInfo.Controls.Add(label3);
+            loggedInInfo.Controls.Add(avatarBigImage);
+            loggedInInfo.Location = new Point(318, 6);
+            loggedInInfo.Name = "loggedInInfo";
+            loggedInInfo.Size = new Size(444, 386);
+            loggedInInfo.TabIndex = 5;
+            loggedInInfo.TabStop = false;
+            loggedInInfo.Text = "User info";
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.Font = new Font("Segoe UI", 20.25F, FontStyle.Regular, GraphicsUnit.Point, 186);
+            label3.Location = new Point(6, 19);
+            label3.Name = "label3";
+            label3.Size = new Size(175, 37);
+            label3.TabIndex = 5;
+            label3.Text = "channelname";
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.Location = new Point(400, 85);
+            label4.Name = "label4";
+            label4.Size = new Size(38, 15);
+            label4.TabIndex = 4;
+            label4.Text = "count";
+            label4.TextAlign = ContentAlignment.TopRight;
+            // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Location = new Point(262, 100);
+            label5.Name = "label5";
+            label5.Size = new Size(84, 15);
+            label5.TabIndex = 6;
+            label5.Text = "Channel Views";
+            // 
+            // pictureBox1
+            // 
+            pictureBox1.Location = new Point(6, 70);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(250, 250);
+            pictureBox1.SizeMode = PictureBoxSizeMode.StretchImage;
+            pictureBox1.TabIndex = 0;
+            pictureBox1.TabStop = false;
+            // 
+            // avatarBigImage
+            // 
+            avatarBigImage.Location = new Point(6, 70);
+            avatarBigImage.Name = "avatarBigImage";
+            avatarBigImage.Size = new Size(250, 250);
+            avatarBigImage.SizeMode = PictureBoxSizeMode.StretchImage;
+            avatarBigImage.TabIndex = 0;
+            avatarBigImage.TabStop = false;
+            // 
+            // subCount
+            // 
+            subCount.AutoSize = true;
+            subCount.Location = new Point(400, 70);
+            subCount.Name = "subCount";
+            subCount.Size = new Size(38, 15);
+            subCount.TabIndex = 2;
+            subCount.Text = "count";
+            subCount.TextAlign = ContentAlignment.TopRight;
+            // 
+            // videoCount
+            // 
+            videoCount.AutoSize = true;
+            videoCount.Location = new Point(400, 85);
+            videoCount.Name = "videoCount";
+            videoCount.Size = new Size(38, 15);
+            videoCount.TabIndex = 4;
+            videoCount.Text = "count";
+            videoCount.TextAlign = ContentAlignment.TopRight;
+            // 
+            // channelTitleBig
+            // 
+            channelTitleBig.AutoSize = true;
+            channelTitleBig.Font = new Font("Segoe UI", 20.25F, FontStyle.Regular, GraphicsUnit.Point, 186);
+            channelTitleBig.Location = new Point(6, 19);
+            channelTitleBig.Name = "channelTitleBig";
+            channelTitleBig.Size = new Size(175, 37);
+            channelTitleBig.TabIndex = 5;
+            channelTitleBig.Text = "channelname";
+            // 
+            // channelViewCount
+            // 
+            channelViewCount.AutoSize = true;
+            channelViewCount.Location = new Point(400, 100);
+            channelViewCount.Name = "channelViewCount";
+            channelViewCount.Size = new Size(38, 15);
+            channelViewCount.TabIndex = 7;
+            channelViewCount.Text = "count";
+            channelViewCount.TextAlign = ContentAlignment.TopRight;
+            // 
             // uitest
             // 
             uitest.Location = new Point(324, 357);
@@ -1359,13 +1369,9 @@ namespace YTA
             loginTab.PerformLayout();
             groupBox3.ResumeLayout(false);
             groupBox3.PerformLayout();
-            loggedInInfo.ResumeLayout(false);
-            loggedInInfo.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)avatarBigImage).EndInit();
             calendarTab.ResumeLayout(false);
             tabControl3.ResumeLayout(false);
             tabPage1.ResumeLayout(false);
-            tabPage1.PerformLayout();
             tabPage2.ResumeLayout(false);
             newEntryTab.ResumeLayout(false);
             newEntryTab.PerformLayout();
@@ -1384,6 +1390,10 @@ namespace YTA
             groupBox1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)tickerIntervalSetting).EndInit();
             aboutTab.ResumeLayout(false);
+            loggedInInfo.ResumeLayout(false);
+            loggedInInfo.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)avatarBigImage).EndInit();
             ResumeLayout(false);
         }
 
@@ -1421,15 +1431,6 @@ namespace YTA
         private Button btnRefreshData;
         private DataGridView dataEntryDisplay;
         private Button btnCopyLink;
-        private GroupBox loggedInInfo;
-        private Label channelTitleBig;
-        private Label videoCount;
-        private Label label4;
-        private Label subCount;
-        private Label label3;
-        private PictureBox avatarBigImage;
-        private Label label5;
-        private Label channelViewCount;
         private Button btnUploadNow;
         private TabPage tickerConf;
         private Label label6;
@@ -1500,6 +1501,16 @@ namespace YTA
         private TabPage tabPage1;
         private TabPage tabPage2;
         private FlowLayoutPanel fboxUpcoming;
+        private GroupBox loggedInInfo;
         private Button uitest;
+        private Label channelViewCount;
+        private Label label5;
+        private Label channelTitleBig;
+        private Label videoCount;
+        private Label label4;
+        private Label subCount;
+        private Label label3;
+        private PictureBox avatarBigImage;
+        private PictureBox pictureBox1;
     }
 }

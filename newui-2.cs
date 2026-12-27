@@ -8,6 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using YTA.Controllers;
+using YTA.Views;
 
 namespace YTA
 {
@@ -58,7 +59,7 @@ namespace YTA
 
         private void newui_2_Load(object sender, EventArgs e)
         {
-            //initialize style here
+            PanelManager("onLoad");
         }
 
         //funcs
@@ -107,6 +108,8 @@ namespace YTA
 
             //panel start
             mainPanel.Controls.Clear();
+
+            //panel decide view
             switch (viewAction)
             {
                 //unimplemented
@@ -147,6 +150,11 @@ namespace YTA
                         }
                     }
                     break;
+                //Main view (same as onload)
+                case "onLoad":
+                case "mainView":
+                    mainPanel.Controls.Add(new MainView());
+                    break;
 
                 //implementation unknown
                 default:
@@ -163,7 +171,7 @@ namespace YTA
 
         private void menuProgram_MainView_Click(object sender, EventArgs e)
         {
-            PanelManager("notImplemented");
+            PanelManager("mainView");
         }
 
         private void menuProgram_Exit_Click(object sender, EventArgs e)
