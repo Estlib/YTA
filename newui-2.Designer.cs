@@ -34,7 +34,7 @@
             operationLogToolStripMenuItem = new ToolStripMenuItem();
             aboutToolStripMenuItem = new ToolStripMenuItem();
             helpToolStripMenuItem = new ToolStripMenuItem();
-            exitToolStripMenuItem = new ToolStripMenuItem();
+            menuProgram_Exit = new ToolStripMenuItem();
             accountToolStripMenuItem = new ToolStripMenuItem();
             selectAppKeyToolStripMenuItem = new ToolStripMenuItem();
             logInToolStripMenuItem = new ToolStripMenuItem();
@@ -87,7 +87,7 @@
             // 
             // toolStripMenuItem1
             // 
-            toolStripMenuItem1.DropDownItems.AddRange(new ToolStripItem[] { menuProgram_MainView, operationLogToolStripMenuItem, aboutToolStripMenuItem, helpToolStripMenuItem, exitToolStripMenuItem });
+            toolStripMenuItem1.DropDownItems.AddRange(new ToolStripItem[] { menuProgram_MainView, operationLogToolStripMenuItem, aboutToolStripMenuItem, helpToolStripMenuItem, menuProgram_Exit });
             toolStripMenuItem1.ForeColor = Color.Black;
             toolStripMenuItem1.Name = "toolStripMenuItem1";
             toolStripMenuItem1.Size = new Size(65, 20);
@@ -119,11 +119,12 @@
             helpToolStripMenuItem.Size = new Size(180, 22);
             helpToolStripMenuItem.Text = "Help";
             // 
-            // exitToolStripMenuItem
+            // menuProgram_Exit
             // 
-            exitToolStripMenuItem.Name = "exitToolStripMenuItem";
-            exitToolStripMenuItem.Size = new Size(180, 22);
-            exitToolStripMenuItem.Text = "Exit";
+            menuProgram_Exit.Name = "menuProgram_Exit";
+            menuProgram_Exit.Size = new Size(180, 22);
+            menuProgram_Exit.Text = "Exit";
+            menuProgram_Exit.Click += menuProgram_Exit_Click;
             // 
             // accountToolStripMenuItem
             // 
@@ -406,7 +407,7 @@
         private ToolStripMenuItem toolStripMenuItem1;
         private ToolStripMenuItem toolStripMenuItem2;
         private ToolStripMenuItem toolStripMenuItem3;
-        private ToolStripMenuItem exitToolStripMenuItem;
+        private ToolStripMenuItem menuProgram_Exit;
         private ToolStripMenuItem operationLogToolStripMenuItem;
         private ToolStripMenuItem toolStripMenuItem5;
         private ToolStripMenuItem eraseOAuthToolStripMenuItem;

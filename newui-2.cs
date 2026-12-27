@@ -34,7 +34,8 @@ namespace YTA
 
         // // entryeditor
         private Guid? _currentEntryID = null; //is nullable as program doesnt load specific entry and itsid on load
-        private EEMode isMode = EEMode.Modeless;
+        private EEMode isEntryMode = EEMode.Modeless;
+        private EEMode isPrefabMode = EEMode.Modeless;
 
 
         //ctor
@@ -108,6 +109,12 @@ namespace YTA
             mainPanel.Controls.Clear();
             switch (viewAction)
             {
+                //unimplemented
+                case "selectEntry":
+                case "editEntry":
+                case "deleteEntry":
+                case "createEntry":
+                //corresponding error
                 case "notImplemented":
                     MessageBox.Show
                         (
@@ -117,7 +124,31 @@ namespace YTA
                             MessageBoxIcon.Information
                         );
                     break;
+                //IMPLEMENTATIONS GO HERE YE DINGUS
 
+                //Exit
+                case "exitYTA":
+                    if (isEntryMode == EEMode.Modeless && isPrefabMode == EEMode.Modeless)
+                    {
+                        Application.Exit();
+                    }
+                    else
+                    {
+                        DialogResult buttonResult = MessageBox.Show
+                            (
+                                "An editor is open, do you want\nto go back and save your work?",
+                                "Check work",
+                                MessageBoxButtons.YesNo,
+                                MessageBoxIcon.Question
+                            );
+                        if (buttonResult == DialogResult.No)
+                        {
+                            Application.Exit();
+                        }
+                    }
+                    break;
+
+                //implementation unknown
                 default:
                     MessageBox.Show
                         (
@@ -133,6 +164,11 @@ namespace YTA
         private void menuProgram_MainView_Click(object sender, EventArgs e)
         {
             PanelManager("notImplemented");
+        }
+
+        private void menuProgram_Exit_Click(object sender, EventArgs e)
+        {
+            PanelManager("exitYTA");
         }
     }
 }
