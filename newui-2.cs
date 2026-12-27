@@ -178,5 +178,65 @@ namespace YTA
         {
             PanelManager("exitYTA");
         }
+
+        private void menuProgram_OpLog_Click(object sender, EventArgs e)
+        {
+            PanelManager("notImplemented");
+        }
+
+        private void menuProgram_About_Click(object sender, EventArgs e)
+        {
+            PanelManager("notImplemented");
+        }
+
+        private void menuProgram_Help_Click(object sender, EventArgs e)
+        {
+            PanelManager("notImplemented");
+        }
+
+        private void menuAccounts_YTAPIKey_Click(object sender, EventArgs e)
+        {
+            PanelManager("notImplemented");
+        }
+
+        private void menuAccounts_YTLogin_Click(object sender, EventArgs e)
+        {
+            PanelManager("notImplemented");
+        }
+
+        private void menuAccounts_YTLogOut_Click(object sender, EventArgs e)
+        {
+            PanelManager("notImplemented");
+        }
+
+        private void menuAccounts_QuickStats_Click(object sender, EventArgs e)
+        {
+            PanelManager("notImplemented");
+        }
+
+        private void menuAccounts_EraseCurrentOAuth_Click(object sender, EventArgs e)
+        {
+            PanelManager("notImplemented");
+        }
+
+        private void menuAccounts_InstagramAPIKey_Click(object sender, EventArgs e)
+        {
+            PanelManager("notImplemented");
+        }
+
+        private void menuAccounts_InstagramLogIn_Click(object sender, EventArgs e)
+        {
+            PanelManager("notImplemented");
+        }
+
+        private void menuAccounts_InstagramLogOut_Click(object sender, EventArgs e)
+        {
+            PanelManager("notImplemented");
+        }
+
+        private void menuPlugins_ManagePlugins_Click(object sender, EventArgs e)
+        {
+            PanelManager("notImplemented");
+        }
     }
 }

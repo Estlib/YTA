@@ -31,20 +31,20 @@
             menuStrip1 = new MenuStrip();
             toolStripMenuItem1 = new ToolStripMenuItem();
             menuProgram_MainView = new ToolStripMenuItem();
-            operationLogToolStripMenuItem = new ToolStripMenuItem();
-            aboutToolStripMenuItem = new ToolStripMenuItem();
-            helpToolStripMenuItem = new ToolStripMenuItem();
+            menuProgram_OpLog = new ToolStripMenuItem();
+            menuProgram_About = new ToolStripMenuItem();
+            menuProgram_Help = new ToolStripMenuItem();
             menuProgram_Exit = new ToolStripMenuItem();
             accountToolStripMenuItem = new ToolStripMenuItem();
-            selectAppKeyToolStripMenuItem = new ToolStripMenuItem();
-            logInToolStripMenuItem = new ToolStripMenuItem();
-            logOutToolStripMenuItem = new ToolStripMenuItem();
-            toolStripMenuItem5 = new ToolStripMenuItem();
-            eraseOAuthToolStripMenuItem = new ToolStripMenuItem();
+            menuAccounts_YTAPIKey = new ToolStripMenuItem();
+            menuAccounts_YTLogin = new ToolStripMenuItem();
+            menuAccounts_YTLogOut = new ToolStripMenuItem();
+            menuAccounts_QuickStats = new ToolStripMenuItem();
+            menuAccounts_EraseCurrentOAuth = new ToolStripMenuItem();
             toolStripSeparator1 = new ToolStripSeparator();
-            selectInstagramAPIKeyToolStripMenuItem = new ToolStripMenuItem();
-            logInToolStripMenuItem1 = new ToolStripMenuItem();
-            logOutToolStripMenuItem1 = new ToolStripMenuItem();
+            menuAccounts_InstagramAPIKey = new ToolStripMenuItem();
+            menuAccounts_InstagramLogIn = new ToolStripMenuItem();
+            menuAccounts_InstagramLogOut = new ToolStripMenuItem();
             toolStripMenuItem2 = new ToolStripMenuItem();
             scheduleNewToolStripMenuItem = new ToolStripMenuItem();
             toolStripSeparator2 = new ToolStripSeparator();
@@ -64,7 +64,7 @@
             editThisOneToolStripMenuItem = new ToolStripMenuItem();
             deleteThisOneToolStripMenuItem = new ToolStripMenuItem();
             pluginsToolStripMenuItem = new ToolStripMenuItem();
-            manageToolStripMenuItem = new ToolStripMenuItem();
+            menuPlugins_ManagePlugins = new ToolStripMenuItem();
             tickerToolStripMenuItem = new ToolStripMenuItem();
             loadSettingsToolStripMenuItem = new ToolStripMenuItem();
             saveSettingsToolStripMenuItem = new ToolStripMenuItem();
@@ -87,7 +87,7 @@
             // 
             // toolStripMenuItem1
             // 
-            toolStripMenuItem1.DropDownItems.AddRange(new ToolStripItem[] { menuProgram_MainView, operationLogToolStripMenuItem, aboutToolStripMenuItem, helpToolStripMenuItem, menuProgram_Exit });
+            toolStripMenuItem1.DropDownItems.AddRange(new ToolStripItem[] { menuProgram_MainView, menuProgram_OpLog, menuProgram_About, menuProgram_Help, menuProgram_Exit });
             toolStripMenuItem1.ForeColor = Color.Black;
             toolStripMenuItem1.Name = "toolStripMenuItem1";
             toolStripMenuItem1.Size = new Size(65, 20);
@@ -96,100 +96,111 @@
             // menuProgram_MainView
             // 
             menuProgram_MainView.Name = "menuProgram_MainView";
-            menuProgram_MainView.Size = new Size(180, 22);
+            menuProgram_MainView.Size = new Size(147, 22);
             menuProgram_MainView.Text = "Main View";
             menuProgram_MainView.Click += menuProgram_MainView_Click;
             // 
-            // operationLogToolStripMenuItem
+            // menuProgram_OpLog
             // 
-            operationLogToolStripMenuItem.Name = "operationLogToolStripMenuItem";
-            operationLogToolStripMenuItem.Size = new Size(180, 22);
-            operationLogToolStripMenuItem.Text = "Operation log";
+            menuProgram_OpLog.Name = "menuProgram_OpLog";
+            menuProgram_OpLog.Size = new Size(147, 22);
+            menuProgram_OpLog.Text = "Operation log";
+            menuProgram_OpLog.Click += menuProgram_OpLog_Click;
             // 
-            // aboutToolStripMenuItem
+            // menuProgram_About
             // 
-            aboutToolStripMenuItem.Name = "aboutToolStripMenuItem";
-            aboutToolStripMenuItem.Size = new Size(180, 22);
-            aboutToolStripMenuItem.Text = "About";
+            menuProgram_About.Name = "menuProgram_About";
+            menuProgram_About.Size = new Size(147, 22);
+            menuProgram_About.Text = "About";
+            menuProgram_About.Click += menuProgram_About_Click;
             // 
-            // helpToolStripMenuItem
+            // menuProgram_Help
             // 
-            helpToolStripMenuItem.Enabled = false;
-            helpToolStripMenuItem.Name = "helpToolStripMenuItem";
-            helpToolStripMenuItem.Size = new Size(180, 22);
-            helpToolStripMenuItem.Text = "Help";
+            menuProgram_Help.Enabled = false;
+            menuProgram_Help.Name = "menuProgram_Help";
+            menuProgram_Help.Size = new Size(147, 22);
+            menuProgram_Help.Text = "Help";
+            menuProgram_Help.Click += menuProgram_Help_Click;
             // 
             // menuProgram_Exit
             // 
             menuProgram_Exit.Name = "menuProgram_Exit";
-            menuProgram_Exit.Size = new Size(180, 22);
+            menuProgram_Exit.Size = new Size(147, 22);
             menuProgram_Exit.Text = "Exit";
             menuProgram_Exit.Click += menuProgram_Exit_Click;
             // 
             // accountToolStripMenuItem
             // 
-            accountToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { selectAppKeyToolStripMenuItem, logInToolStripMenuItem, logOutToolStripMenuItem, toolStripMenuItem5, eraseOAuthToolStripMenuItem, toolStripSeparator1, selectInstagramAPIKeyToolStripMenuItem, logInToolStripMenuItem1, logOutToolStripMenuItem1 });
+            accountToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { menuAccounts_YTAPIKey, menuAccounts_YTLogin, menuAccounts_YTLogOut, menuAccounts_QuickStats, menuAccounts_EraseCurrentOAuth, toolStripSeparator1, menuAccounts_InstagramAPIKey, menuAccounts_InstagramLogIn, menuAccounts_InstagramLogOut });
             accountToolStripMenuItem.ForeColor = Color.Black;
             accountToolStripMenuItem.Name = "accountToolStripMenuItem";
             accountToolStripMenuItem.Size = new Size(69, 20);
             accountToolStripMenuItem.Text = "Accounts";
             // 
-            // selectAppKeyToolStripMenuItem
+            // menuAccounts_YTAPIKey
             // 
-            selectAppKeyToolStripMenuItem.Name = "selectAppKeyToolStripMenuItem";
-            selectAppKeyToolStripMenuItem.Size = new Size(203, 22);
-            selectAppKeyToolStripMenuItem.Text = "Select Youtube API key";
+            menuAccounts_YTAPIKey.Name = "menuAccounts_YTAPIKey";
+            menuAccounts_YTAPIKey.Size = new Size(203, 22);
+            menuAccounts_YTAPIKey.Text = "Select Youtube API key";
+            menuAccounts_YTAPIKey.Click += menuAccounts_YTAPIKey_Click;
             // 
-            // logInToolStripMenuItem
+            // menuAccounts_YTLogin
             // 
-            logInToolStripMenuItem.Name = "logInToolStripMenuItem";
-            logInToolStripMenuItem.Size = new Size(203, 22);
-            logInToolStripMenuItem.Text = "Log in";
+            menuAccounts_YTLogin.Name = "menuAccounts_YTLogin";
+            menuAccounts_YTLogin.Size = new Size(203, 22);
+            menuAccounts_YTLogin.Text = "Log in";
+            menuAccounts_YTLogin.Click += menuAccounts_YTLogin_Click;
             // 
-            // logOutToolStripMenuItem
+            // menuAccounts_YTLogOut
             // 
-            logOutToolStripMenuItem.Enabled = false;
-            logOutToolStripMenuItem.Name = "logOutToolStripMenuItem";
-            logOutToolStripMenuItem.Size = new Size(203, 22);
-            logOutToolStripMenuItem.Text = "Log out";
+            menuAccounts_YTLogOut.Enabled = false;
+            menuAccounts_YTLogOut.Name = "menuAccounts_YTLogOut";
+            menuAccounts_YTLogOut.Size = new Size(203, 22);
+            menuAccounts_YTLogOut.Text = "Log out";
+            menuAccounts_YTLogOut.Click += menuAccounts_YTLogOut_Click;
             // 
-            // toolStripMenuItem5
+            // menuAccounts_QuickStats
             // 
-            toolStripMenuItem5.Enabled = false;
-            toolStripMenuItem5.Name = "toolStripMenuItem5";
-            toolStripMenuItem5.Size = new Size(203, 22);
-            toolStripMenuItem5.Text = "Quick Stats";
+            menuAccounts_QuickStats.Enabled = false;
+            menuAccounts_QuickStats.Name = "menuAccounts_QuickStats";
+            menuAccounts_QuickStats.Size = new Size(203, 22);
+            menuAccounts_QuickStats.Text = "Quick Stats";
+            menuAccounts_QuickStats.Click += menuAccounts_QuickStats_Click;
             // 
-            // eraseOAuthToolStripMenuItem
+            // menuAccounts_EraseCurrentOAuth
             // 
-            eraseOAuthToolStripMenuItem.Enabled = false;
-            eraseOAuthToolStripMenuItem.Name = "eraseOAuthToolStripMenuItem";
-            eraseOAuthToolStripMenuItem.Size = new Size(203, 22);
-            eraseOAuthToolStripMenuItem.Text = "Erase current OAuth";
+            menuAccounts_EraseCurrentOAuth.Enabled = false;
+            menuAccounts_EraseCurrentOAuth.Name = "menuAccounts_EraseCurrentOAuth";
+            menuAccounts_EraseCurrentOAuth.Size = new Size(203, 22);
+            menuAccounts_EraseCurrentOAuth.Text = "Erase current OAuth";
+            menuAccounts_EraseCurrentOAuth.Click += menuAccounts_EraseCurrentOAuth_Click;
             // 
             // toolStripSeparator1
             // 
             toolStripSeparator1.Name = "toolStripSeparator1";
             toolStripSeparator1.Size = new Size(200, 6);
             // 
-            // selectInstagramAPIKeyToolStripMenuItem
+            // menuAccounts_InstagramAPIKey
             // 
-            selectInstagramAPIKeyToolStripMenuItem.Name = "selectInstagramAPIKeyToolStripMenuItem";
-            selectInstagramAPIKeyToolStripMenuItem.Size = new Size(203, 22);
-            selectInstagramAPIKeyToolStripMenuItem.Text = "Select Instagram API key";
+            menuAccounts_InstagramAPIKey.Name = "menuAccounts_InstagramAPIKey";
+            menuAccounts_InstagramAPIKey.Size = new Size(203, 22);
+            menuAccounts_InstagramAPIKey.Text = "Select Instagram API key";
+            menuAccounts_InstagramAPIKey.Click += menuAccounts_InstagramAPIKey_Click;
             // 
-            // logInToolStripMenuItem1
+            // menuAccounts_InstagramLogIn
             // 
-            logInToolStripMenuItem1.Name = "logInToolStripMenuItem1";
-            logInToolStripMenuItem1.Size = new Size(203, 22);
-            logInToolStripMenuItem1.Text = "Log in";
+            menuAccounts_InstagramLogIn.Name = "menuAccounts_InstagramLogIn";
+            menuAccounts_InstagramLogIn.Size = new Size(203, 22);
+            menuAccounts_InstagramLogIn.Text = "Log in";
+            menuAccounts_InstagramLogIn.Click += menuAccounts_InstagramLogIn_Click;
             // 
-            // logOutToolStripMenuItem1
+            // menuAccounts_InstagramLogOut
             // 
-            logOutToolStripMenuItem1.Enabled = false;
-            logOutToolStripMenuItem1.Name = "logOutToolStripMenuItem1";
-            logOutToolStripMenuItem1.Size = new Size(203, 22);
-            logOutToolStripMenuItem1.Text = "Log out";
+            menuAccounts_InstagramLogOut.Enabled = false;
+            menuAccounts_InstagramLogOut.Name = "menuAccounts_InstagramLogOut";
+            menuAccounts_InstagramLogOut.Size = new Size(203, 22);
+            menuAccounts_InstagramLogOut.Text = "Log out";
+            menuAccounts_InstagramLogOut.Click += menuAccounts_InstagramLogOut_Click;
             // 
             // toolStripMenuItem2
             // 
@@ -309,20 +320,23 @@
             // 
             // pluginsToolStripMenuItem
             // 
-            pluginsToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { manageToolStripMenuItem });
+            pluginsToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { menuPlugins_ManagePlugins });
+            pluginsToolStripMenuItem.Enabled = false;
             pluginsToolStripMenuItem.Name = "pluginsToolStripMenuItem";
             pluginsToolStripMenuItem.Size = new Size(58, 20);
             pluginsToolStripMenuItem.Text = "Plugins";
             // 
-            // manageToolStripMenuItem
+            // menuPlugins_ManagePlugins
             // 
-            manageToolStripMenuItem.Name = "manageToolStripMenuItem";
-            manageToolStripMenuItem.Size = new Size(117, 22);
-            manageToolStripMenuItem.Text = "Manage";
+            menuPlugins_ManagePlugins.Name = "menuPlugins_ManagePlugins";
+            menuPlugins_ManagePlugins.Size = new Size(180, 22);
+            menuPlugins_ManagePlugins.Text = "Manage";
+            menuPlugins_ManagePlugins.Click += menuPlugins_ManagePlugins_Click;
             // 
             // tickerToolStripMenuItem
             // 
             tickerToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { loadSettingsToolStripMenuItem, saveSettingsToolStripMenuItem, toolStripSeparator5, runTickerToolStripMenuItem, configureTickerToolStripMenuItem });
+            tickerToolStripMenuItem.Enabled = false;
             tickerToolStripMenuItem.Name = "tickerToolStripMenuItem";
             tickerToolStripMenuItem.Size = new Size(50, 20);
             tickerToolStripMenuItem.Text = "Ticker";
@@ -330,30 +344,30 @@
             // loadSettingsToolStripMenuItem
             // 
             loadSettingsToolStripMenuItem.Name = "loadSettingsToolStripMenuItem";
-            loadSettingsToolStripMenuItem.Size = new Size(161, 22);
+            loadSettingsToolStripMenuItem.Size = new Size(180, 22);
             loadSettingsToolStripMenuItem.Text = "Load Settings";
             // 
             // saveSettingsToolStripMenuItem
             // 
             saveSettingsToolStripMenuItem.Name = "saveSettingsToolStripMenuItem";
-            saveSettingsToolStripMenuItem.Size = new Size(161, 22);
+            saveSettingsToolStripMenuItem.Size = new Size(180, 22);
             saveSettingsToolStripMenuItem.Text = "Save Settings";
             // 
             // toolStripSeparator5
             // 
             toolStripSeparator5.Name = "toolStripSeparator5";
-            toolStripSeparator5.Size = new Size(158, 6);
+            toolStripSeparator5.Size = new Size(177, 6);
             // 
             // runTickerToolStripMenuItem
             // 
             runTickerToolStripMenuItem.Name = "runTickerToolStripMenuItem";
-            runTickerToolStripMenuItem.Size = new Size(161, 22);
+            runTickerToolStripMenuItem.Size = new Size(180, 22);
             runTickerToolStripMenuItem.Text = "Run Ticker";
             // 
             // configureTickerToolStripMenuItem
             // 
             configureTickerToolStripMenuItem.Name = "configureTickerToolStripMenuItem";
-            configureTickerToolStripMenuItem.Size = new Size(161, 22);
+            configureTickerToolStripMenuItem.Size = new Size(180, 22);
             configureTickerToolStripMenuItem.Text = "Configure Ticker";
             // 
             // mainPanel
@@ -395,30 +409,30 @@
 
         private MenuStrip menuStrip1;
         private ToolStripMenuItem accountToolStripMenuItem;
-        private ToolStripMenuItem selectAppKeyToolStripMenuItem;
+        private ToolStripMenuItem menuAccounts_YTAPIKey;
         private ToolStripSeparator toolStripSeparator1;
-        private ToolStripMenuItem logInToolStripMenuItem;
-        private ToolStripMenuItem logOutToolStripMenuItem;
+        private ToolStripMenuItem menuAccounts_YTLogin;
+        private ToolStripMenuItem menuAccounts_YTLogOut;
         private ToolStripTextBox toolStripTextBox1;
         private ToolStripTextBox toolStripTextBox2;
-        private ToolStripMenuItem selectInstagramAPIKeyToolStripMenuItem;
-        private ToolStripMenuItem logInToolStripMenuItem1;
-        private ToolStripMenuItem logOutToolStripMenuItem1;
+        private ToolStripMenuItem menuAccounts_InstagramAPIKey;
+        private ToolStripMenuItem menuAccounts_InstagramLogIn;
+        private ToolStripMenuItem menuAccounts_InstagramLogOut;
         private ToolStripMenuItem toolStripMenuItem1;
         private ToolStripMenuItem toolStripMenuItem2;
         private ToolStripMenuItem toolStripMenuItem3;
         private ToolStripMenuItem menuProgram_Exit;
-        private ToolStripMenuItem operationLogToolStripMenuItem;
-        private ToolStripMenuItem toolStripMenuItem5;
-        private ToolStripMenuItem eraseOAuthToolStripMenuItem;
-        private ToolStripMenuItem aboutToolStripMenuItem;
-        private ToolStripMenuItem helpToolStripMenuItem;
+        private ToolStripMenuItem menuProgram_OpLog;
+        private ToolStripMenuItem menuAccounts_QuickStats;
+        private ToolStripMenuItem menuAccounts_EraseCurrentOAuth;
+        private ToolStripMenuItem menuProgram_About;
+        private ToolStripMenuItem menuProgram_Help;
         private ToolStripMenuItem managePrefabsToolStripMenuItem;
         private ToolStripMenuItem createNewToolStripMenuItem;
         private ToolStripMenuItem editThisOneToolStripMenuItem;
         private ToolStripMenuItem deleteThisOneToolStripMenuItem;
         private ToolStripMenuItem pluginsToolStripMenuItem;
-        private ToolStripMenuItem manageToolStripMenuItem;
+        private ToolStripMenuItem menuPlugins_ManagePlugins;
         private ToolStripMenuItem scheduleNewToolStripMenuItem;
         private ToolStripMenuItem tickerToolStripMenuItem;
         private ToolStripSeparator toolStripSeparator2;
