@@ -166,6 +166,11 @@ namespace YTA
                 //await GetUserLists();
                 menuAccounts_YTLogin.Text = "Logged in";
                 menuAccounts_YTLogOut.Enabled = true;
+                //enable functions
+                menuEntries.Enabled = true;
+                menuPrefabs.Enabled = true;
+                menuTicker.Enabled = true;
+                //implement message into action log
             }
             catch (Exception ex)
             {
@@ -174,8 +179,12 @@ namespace YTA
                 string message = $"Login failed, see exception:\n\n+{ex.ToString()}";
                 var result2 = MessageBox.Show(message, title, MessageBoxButtons.OK, MessageBoxIcon.Error);
                 menuAccounts_YTLogin.Enabled = true;
+                //disable functions
+                menuEntries.Enabled = false;
+                menuPrefabs.Enabled = false;
+                menuTicker.Enabled = false;
+                //implement message into action log
             }
-            
             PanelManager(lastView);//reload last view
         }
 
@@ -194,8 +203,14 @@ namespace YTA
             string title = "Warnings";
             string message = "You are logged out.";
             var result2 = MessageBox.Show(message, title, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+
             menuAccounts_YTLogin.Enabled = true;
+            menuAccounts_YTLogin.Text = "Log In";
             menuAccounts_YTLogOut.Enabled = false;
+            //disable functions
+            menuEntries.Enabled = false;
+            menuPrefabs.Enabled = false;
+            menuTicker.Enabled = false;
 
             PanelManager(lastView);
         }
