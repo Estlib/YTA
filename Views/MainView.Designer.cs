@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             ytUserPanel = new Panel();
+            labelChannelName = new Label();
             joinsCount = new Label();
             channelViewCount = new Label();
             videoCount = new Label();
@@ -53,7 +54,6 @@
             label14 = new Label();
             label15 = new Label();
             pictureBoxInstagram = new PictureBox();
-            labelChannelName = new Label();
             ytUserPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBoxYT).BeginInit();
             instagramUserPanel.SuspendLayout();
@@ -81,9 +81,19 @@
             ytUserPanel.TabIndex = 0;
             ytUserPanel.Paint += ytUserPanel_Paint;
             // 
+            // labelChannelName
+            // 
+            labelChannelName.AutoSize = true;
+            labelChannelName.Location = new Point(3, 85);
+            labelChannelName.Name = "labelChannelName";
+            labelChannelName.Size = new Size(10, 15);
+            labelChannelName.TabIndex = 17;
+            labelChannelName.Text = ".";
+            // 
             // joinsCount
             // 
             joinsCount.AutoSize = true;
+            joinsCount.BackColor = Color.Transparent;
             joinsCount.Location = new Point(632, 55);
             joinsCount.Name = "joinsCount";
             joinsCount.Size = new Size(38, 15);
@@ -94,6 +104,7 @@
             // channelViewCount
             // 
             channelViewCount.AutoSize = true;
+            channelViewCount.BackColor = Color.Transparent;
             channelViewCount.Location = new Point(632, 70);
             channelViewCount.Name = "channelViewCount";
             channelViewCount.Size = new Size(38, 15);
@@ -104,6 +115,7 @@
             // videoCount
             // 
             videoCount.AutoSize = true;
+            videoCount.BackColor = Color.Transparent;
             videoCount.Location = new Point(632, 85);
             videoCount.Name = "videoCount";
             videoCount.Size = new Size(38, 15);
@@ -114,6 +126,7 @@
             // subCount
             // 
             subCount.AutoSize = true;
+            subCount.BackColor = Color.Transparent;
             subCount.Location = new Point(632, 40);
             subCount.Name = "subCount";
             subCount.Size = new Size(38, 15);
@@ -124,6 +137,7 @@
             // label3
             // 
             label3.AutoSize = true;
+            label3.BackColor = Color.Transparent;
             label3.Location = new Point(504, 55);
             label3.Name = "label3";
             label3.Size = new Size(33, 15);
@@ -133,6 +147,7 @@
             // label4
             // 
             label4.AutoSize = true;
+            label4.BackColor = Color.Transparent;
             label4.Location = new Point(504, 40);
             label4.Name = "label4";
             label4.Size = new Size(67, 15);
@@ -142,6 +157,7 @@
             // label2
             // 
             label2.AutoSize = true;
+            label2.BackColor = Color.Transparent;
             label2.Location = new Point(504, 85);
             label2.Name = "label2";
             label2.Size = new Size(42, 15);
@@ -151,6 +167,7 @@
             // label5
             // 
             label5.AutoSize = true;
+            label5.BackColor = Color.Transparent;
             label5.Location = new Point(504, 70);
             label5.Name = "label5";
             label5.Size = new Size(84, 15);
@@ -159,19 +176,21 @@
             // 
             // channelTitleBig
             // 
-            channelTitleBig.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            channelTitleBig.AutoSize = true;
+            channelTitleBig.AutoEllipsis = true;
+            channelTitleBig.BackColor = Color.Transparent;
             channelTitleBig.Font = new Font("Segoe UI", 20.25F, FontStyle.Regular, GraphicsUnit.Point, 186);
-            channelTitleBig.Location = new Point(642, 3);
+            channelTitleBig.Location = new Point(85, 3);
             channelTitleBig.Name = "channelTitleBig";
-            channelTitleBig.Size = new Size(28, 37);
+            channelTitleBig.RightToLeft = RightToLeft.No;
+            channelTitleBig.Size = new Size(585, 37);
             channelTitleBig.TabIndex = 6;
             channelTitleBig.Text = "-";
-            channelTitleBig.TextAlign = ContentAlignment.TopRight;
+            channelTitleBig.TextAlign = ContentAlignment.MiddleRight;
             // 
             // label1
             // 
             label1.AutoSize = true;
+            label1.BackColor = Color.Transparent;
             label1.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
             label1.ForeColor = Color.White;
             label1.Location = new Point(3, 0);
@@ -331,15 +350,6 @@
             pictureBoxInstagram.SizeMode = PictureBoxSizeMode.StretchImage;
             pictureBoxInstagram.TabIndex = 0;
             pictureBoxInstagram.TabStop = false;
-            // 
-            // labelChannelName
-            // 
-            labelChannelName.AutoSize = true;
-            labelChannelName.Location = new Point(3, 85);
-            labelChannelName.Name = "labelChannelName";
-            labelChannelName.Size = new Size(10, 15);
-            labelChannelName.TabIndex = 17;
-            labelChannelName.Text = ".";
             // 
             // MainView
             // 
