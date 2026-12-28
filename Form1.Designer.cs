@@ -51,6 +51,7 @@ namespace YTA
             label15 = new Label();
             textBox1 = new TextBox();
             loggedInInfo = new GroupBox();
+            avatarBigImage = new PictureBox();
             uitest = new Button();
             channelViewCount = new Label();
             label5 = new Label();
@@ -156,11 +157,11 @@ namespace YTA
             uploadTicker = new System.Windows.Forms.Timer(components);
             trayIcon = new NotifyIcon(components);
             pictureBox1 = new PictureBox();
-            avatarBigImage = new PictureBox();
             tabControl1.SuspendLayout();
             loginTab.SuspendLayout();
             groupBox3.SuspendLayout();
             loggedInInfo.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)avatarBigImage).BeginInit();
             calendarTab.SuspendLayout();
             tabControl3.SuspendLayout();
             tabPage1.SuspendLayout();
@@ -178,7 +179,6 @@ namespace YTA
             ((System.ComponentModel.ISupportInitialize)tickerIntervalSetting).BeginInit();
             aboutTab.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)avatarBigImage).BeginInit();
             SuspendLayout();
             // 
             // tabControl1
@@ -274,6 +274,14 @@ namespace YTA
             loggedInInfo.TabIndex = 5;
             loggedInInfo.TabStop = false;
             loggedInInfo.Text = "User info";
+            // 
+            // avatarBigImage
+            // 
+            avatarBigImage.Location = new Point(6, 59);
+            avatarBigImage.Name = "avatarBigImage";
+            avatarBigImage.Size = new Size(250, 250);
+            avatarBigImage.TabIndex = 9;
+            avatarBigImage.TabStop = false;
             // 
             // uitest
             // 
@@ -1342,14 +1350,6 @@ namespace YTA
             pictureBox1.TabIndex = 0;
             pictureBox1.TabStop = false;
             // 
-            // avatarBigImage
-            // 
-            avatarBigImage.Location = new Point(6, 59);
-            avatarBigImage.Name = "avatarBigImage";
-            avatarBigImage.Size = new Size(250, 250);
-            avatarBigImage.TabIndex = 9;
-            avatarBigImage.TabStop = false;
-            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -1370,6 +1370,7 @@ namespace YTA
             groupBox3.PerformLayout();
             loggedInInfo.ResumeLayout(false);
             loggedInInfo.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)avatarBigImage).EndInit();
             calendarTab.ResumeLayout(false);
             tabControl3.ResumeLayout(false);
             tabPage1.ResumeLayout(false);
@@ -1392,7 +1393,6 @@ namespace YTA
             ((System.ComponentModel.ISupportInitialize)tickerIntervalSetting).EndInit();
             aboutTab.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
-            ((System.ComponentModel.ISupportInitialize)avatarBigImage).EndInit();
             ResumeLayout(false);
         }
 

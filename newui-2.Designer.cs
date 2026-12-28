@@ -46,7 +46,7 @@
             menuAccounts_InstagramLogIn = new ToolStripMenuItem();
             menuAccounts_InstagramLogOut = new ToolStripMenuItem();
             menuEntries = new ToolStripMenuItem();
-            scheduleNewToolStripMenuItem = new ToolStripMenuItem();
+            menuEntries_AddNewEntry = new ToolStripMenuItem();
             toolStripSeparator2 = new ToolStripSeparator();
             editEntryToolStripMenuItem = new ToolStripMenuItem();
             deleteEntryToolStripMenuItem = new ToolStripMenuItem();
@@ -96,21 +96,21 @@
             // menuProgram_MainView
             // 
             menuProgram_MainView.Name = "menuProgram_MainView";
-            menuProgram_MainView.Size = new Size(180, 22);
+            menuProgram_MainView.Size = new Size(147, 22);
             menuProgram_MainView.Text = "Main View";
             menuProgram_MainView.Click += menuProgram_MainView_Click;
             // 
             // menuProgram_OpLog
             // 
             menuProgram_OpLog.Name = "menuProgram_OpLog";
-            menuProgram_OpLog.Size = new Size(180, 22);
+            menuProgram_OpLog.Size = new Size(147, 22);
             menuProgram_OpLog.Text = "Operation log";
             menuProgram_OpLog.Click += menuProgram_OpLog_Click;
             // 
             // menuProgram_About
             // 
             menuProgram_About.Name = "menuProgram_About";
-            menuProgram_About.Size = new Size(180, 22);
+            menuProgram_About.Size = new Size(147, 22);
             menuProgram_About.Text = "About";
             menuProgram_About.Click += menuProgram_About_Click;
             // 
@@ -118,14 +118,14 @@
             // 
             menuProgram_Help.Enabled = false;
             menuProgram_Help.Name = "menuProgram_Help";
-            menuProgram_Help.Size = new Size(180, 22);
+            menuProgram_Help.Size = new Size(147, 22);
             menuProgram_Help.Text = "Help";
             menuProgram_Help.Click += menuProgram_Help_Click;
             // 
             // menuProgram_Exit
             // 
             menuProgram_Exit.Name = "menuProgram_Exit";
-            menuProgram_Exit.Size = new Size(180, 22);
+            menuProgram_Exit.Size = new Size(147, 22);
             menuProgram_Exit.Text = "Exit";
             menuProgram_Exit.Click += menuProgram_Exit_Click;
             // 
@@ -207,18 +207,19 @@
             // 
             // menuEntries
             // 
-            menuEntries.DropDownItems.AddRange(new ToolStripItem[] { scheduleNewToolStripMenuItem, toolStripSeparator2, editEntryToolStripMenuItem, deleteEntryToolStripMenuItem, toolStripSeparator3, calendarViewToolStripMenuItem, uploadedViewToolStripMenuItem1, upcomingViewToolStripMenuItem1, fullDatagridToolStripMenuItem, refreshAllViewsToolStripMenuItem, toolStripSeparator4, uploadImmediatelyToolStripMenuItem });
+            menuEntries.DropDownItems.AddRange(new ToolStripItem[] { menuEntries_AddNewEntry, toolStripSeparator2, editEntryToolStripMenuItem, deleteEntryToolStripMenuItem, toolStripSeparator3, calendarViewToolStripMenuItem, uploadedViewToolStripMenuItem1, upcomingViewToolStripMenuItem1, fullDatagridToolStripMenuItem, refreshAllViewsToolStripMenuItem, toolStripSeparator4, uploadImmediatelyToolStripMenuItem });
             menuEntries.Enabled = false;
             menuEntries.ForeColor = Color.Black;
             menuEntries.Name = "menuEntries";
             menuEntries.Size = new Size(54, 20);
             menuEntries.Text = "Entries";
             // 
-            // scheduleNewToolStripMenuItem
+            // menuEntries_AddNewEntry
             // 
-            scheduleNewToolStripMenuItem.Name = "scheduleNewToolStripMenuItem";
-            scheduleNewToolStripMenuItem.Size = new Size(181, 22);
-            scheduleNewToolStripMenuItem.Text = "Add Entry";
+            menuEntries_AddNewEntry.Name = "menuEntries_AddNewEntry";
+            menuEntries_AddNewEntry.Size = new Size(181, 22);
+            menuEntries_AddNewEntry.Text = "Add Entry";
+            menuEntries_AddNewEntry.Click += menuEntries_AddNewEntry_Click;
             // 
             // toolStripSeparator2
             // 
@@ -298,27 +299,27 @@
             // managePrefabsToolStripMenuItem
             // 
             managePrefabsToolStripMenuItem.Name = "managePrefabsToolStripMenuItem";
-            managePrefabsToolStripMenuItem.Size = new Size(180, 22);
+            managePrefabsToolStripMenuItem.Size = new Size(159, 22);
             managePrefabsToolStripMenuItem.Text = "Manage Prefabs";
             // 
             // createNewToolStripMenuItem
             // 
             createNewToolStripMenuItem.Name = "createNewToolStripMenuItem";
-            createNewToolStripMenuItem.Size = new Size(180, 22);
+            createNewToolStripMenuItem.Size = new Size(159, 22);
             createNewToolStripMenuItem.Text = "Create New";
             // 
             // editThisOneToolStripMenuItem
             // 
             editThisOneToolStripMenuItem.Enabled = false;
             editThisOneToolStripMenuItem.Name = "editThisOneToolStripMenuItem";
-            editThisOneToolStripMenuItem.Size = new Size(180, 22);
+            editThisOneToolStripMenuItem.Size = new Size(159, 22);
             editThisOneToolStripMenuItem.Text = "Edit this one";
             // 
             // deleteThisOneToolStripMenuItem
             // 
             deleteThisOneToolStripMenuItem.Enabled = false;
             deleteThisOneToolStripMenuItem.Name = "deleteThisOneToolStripMenuItem";
-            deleteThisOneToolStripMenuItem.Size = new Size(180, 22);
+            deleteThisOneToolStripMenuItem.Size = new Size(159, 22);
             deleteThisOneToolStripMenuItem.Text = "Delete this one";
             // 
             // menuPlugins
@@ -332,7 +333,7 @@
             // menuPlugins_ManagePlugins
             // 
             menuPlugins_ManagePlugins.Name = "menuPlugins_ManagePlugins";
-            menuPlugins_ManagePlugins.Size = new Size(180, 22);
+            menuPlugins_ManagePlugins.Size = new Size(117, 22);
             menuPlugins_ManagePlugins.Text = "Manage";
             menuPlugins_ManagePlugins.Click += menuPlugins_ManagePlugins_Click;
             // 
@@ -346,30 +347,30 @@
             // loadSettingsToolStripMenuItem
             // 
             loadSettingsToolStripMenuItem.Name = "loadSettingsToolStripMenuItem";
-            loadSettingsToolStripMenuItem.Size = new Size(180, 22);
+            loadSettingsToolStripMenuItem.Size = new Size(161, 22);
             loadSettingsToolStripMenuItem.Text = "Load Settings";
             // 
             // saveSettingsToolStripMenuItem
             // 
             saveSettingsToolStripMenuItem.Name = "saveSettingsToolStripMenuItem";
-            saveSettingsToolStripMenuItem.Size = new Size(180, 22);
+            saveSettingsToolStripMenuItem.Size = new Size(161, 22);
             saveSettingsToolStripMenuItem.Text = "Save Settings";
             // 
             // toolStripSeparator5
             // 
             toolStripSeparator5.Name = "toolStripSeparator5";
-            toolStripSeparator5.Size = new Size(177, 6);
+            toolStripSeparator5.Size = new Size(158, 6);
             // 
             // runTickerToolStripMenuItem
             // 
             runTickerToolStripMenuItem.Name = "runTickerToolStripMenuItem";
-            runTickerToolStripMenuItem.Size = new Size(180, 22);
+            runTickerToolStripMenuItem.Size = new Size(161, 22);
             runTickerToolStripMenuItem.Text = "Run Ticker";
             // 
             // configureTickerToolStripMenuItem
             // 
             configureTickerToolStripMenuItem.Name = "configureTickerToolStripMenuItem";
-            configureTickerToolStripMenuItem.Size = new Size(180, 22);
+            configureTickerToolStripMenuItem.Size = new Size(161, 22);
             configureTickerToolStripMenuItem.Text = "Configure Ticker";
             // 
             // mainPanel
@@ -435,7 +436,7 @@
         private ToolStripMenuItem deleteThisOneToolStripMenuItem;
         private ToolStripMenuItem menuPlugins;
         private ToolStripMenuItem menuPlugins_ManagePlugins;
-        private ToolStripMenuItem scheduleNewToolStripMenuItem;
+        private ToolStripMenuItem menuEntries_AddNewEntry;
         private ToolStripMenuItem menuTicker;
         private ToolStripSeparator toolStripSeparator2;
         private ToolStripMenuItem calendarViewToolStripMenuItem;

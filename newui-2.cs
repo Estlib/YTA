@@ -47,6 +47,7 @@ namespace YTA
         // // views
         private string lastView = "";
         private readonly MainView _mainView = new MainView();
+        private readonly EntryToolView _entryToolView = new EntryToolView();
         // // general
         private bool isYTAPIKeyPresent = false;
 
@@ -63,8 +64,8 @@ namespace YTA
 
             //ui set
             //- enable or disable login menu option
-            if (isYTAPIKeyPresent == false){menuAccounts_YTLogin.Enabled = false;}
-            else {menuAccounts_YTLogin.Enabled = true;}
+            if (isYTAPIKeyPresent == false) { menuAccounts_YTLogin.Enabled = false; }
+            else { menuAccounts_YTLogin.Enabled = true; }
         }
 
         //guielem
@@ -124,7 +125,9 @@ namespace YTA
 
             DialogResult result = getJson.ShowDialog();
 
-            if (result == DialogResult.OK) { _youtubeAPIController.SetJSON(getJson.FileName); 
+            if (result == DialogResult.OK)
+            {
+                _youtubeAPIController.SetJSON(getJson.FileName);
             }
             else
             {
@@ -244,6 +247,11 @@ namespace YTA
         {
             PanelManager("notImplemented");
         }
+        private void menuEntries_AddNewEntry_Click(object sender, EventArgs e)
+        {
+            PanelManager("newEntry");
+            lastView = "newEntry";
+        }
 
         //funcs
         private void PanelManager(string viewAction)
@@ -331,12 +339,20 @@ namespace YTA
                         {
                             Application.Exit();
                         }
+                        else
+                        {
+                            PanelManager(lastView);
+                        }
                     }
                     break;
                 //Main view (same as onload)
                 case "onLoad":
                 case "mainView":
+                    isEntryMode = EEMode.Neither;
                     mainPanel.Controls.Add(_mainView);
+                    break;
+                case "newEntry":
+                    mainPanel.Controls.Add(_entryToolView);
                     break;
 
                 //implementation unknown
