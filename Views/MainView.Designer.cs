@@ -42,6 +42,7 @@
             pictureBoxYT = new PictureBox();
             label6 = new Label();
             instagramUserPanel = new Panel();
+            accountNameBig = new Label();
             label7 = new Label();
             accountViewCount = new Label();
             reelsCount = new Label();
@@ -52,6 +53,7 @@
             label14 = new Label();
             label15 = new Label();
             pictureBoxInstagram = new PictureBox();
+            labelChannelName = new Label();
             ytUserPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBoxYT).BeginInit();
             instagramUserPanel.SuspendLayout();
@@ -61,6 +63,7 @@
             // ytUserPanel
             // 
             ytUserPanel.BackColor = SystemColors.ActiveCaption;
+            ytUserPanel.Controls.Add(labelChannelName);
             ytUserPanel.Controls.Add(joinsCount);
             ytUserPanel.Controls.Add(channelViewCount);
             ytUserPanel.Controls.Add(videoCount);
@@ -201,6 +204,7 @@
             // instagramUserPanel
             // 
             instagramUserPanel.BackColor = Color.PaleGoldenrod;
+            instagramUserPanel.Controls.Add(accountNameBig);
             instagramUserPanel.Controls.Add(label7);
             instagramUserPanel.Controls.Add(accountViewCount);
             instagramUserPanel.Controls.Add(reelsCount);
@@ -217,6 +221,18 @@
             instagramUserPanel.Size = new Size(776, 103);
             instagramUserPanel.TabIndex = 1;
             instagramUserPanel.Paint += instagramUserPanel_Paint;
+            // 
+            // accountNameBig
+            // 
+            accountNameBig.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            accountNameBig.AutoSize = true;
+            accountNameBig.Font = new Font("Segoe UI", 20.25F, FontStyle.Regular, GraphicsUnit.Point, 186);
+            accountNameBig.Location = new Point(642, 3);
+            accountNameBig.Name = "accountNameBig";
+            accountNameBig.Size = new Size(28, 37);
+            accountNameBig.TabIndex = 17;
+            accountNameBig.Text = "-";
+            accountNameBig.TextAlign = ContentAlignment.TopRight;
             // 
             // label7
             // 
@@ -316,6 +332,15 @@
             pictureBoxInstagram.TabIndex = 0;
             pictureBoxInstagram.TabStop = false;
             // 
+            // labelChannelName
+            // 
+            labelChannelName.AutoSize = true;
+            labelChannelName.Location = new Point(3, 85);
+            labelChannelName.Name = "labelChannelName";
+            labelChannelName.Size = new Size(10, 15);
+            labelChannelName.TabIndex = 17;
+            labelChannelName.Text = ".";
+            // 
             // MainView
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -339,17 +364,11 @@
 
         private Panel ytUserPanel;
         private Label label1;
-        private PictureBox pictureBox1;
-        private Label channelTitleBig;
+        public static PictureBox pictureBox1;
         private Label label5;
         private Label label3;
         private Label label4;
         private Label label2;
-        private Label subCount;
-        private Label videoCount;
-        private Label joinsCount;
-        private Label channelViewCount;
-        private PictureBox pictureBoxYT;
         private Label label6;
         private Panel instagramUserPanel;
         private Label label7;
@@ -362,5 +381,13 @@
         private Label label14;
         private Label label15;
         private PictureBox pictureBoxInstagram;
+        private Label accountNameBig;
+        public static Label subCount;
+        public static Label videoCount;
+        public static Label joinsCount;
+        public static Label channelViewCount;
+        public static PictureBox pictureBoxYT;
+        public static Label labelChannelName;
+        public static Label channelTitleBig;
     }
 }

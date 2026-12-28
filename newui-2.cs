@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Google.Apis.YouTube.v3;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -8,7 +9,9 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using YTA.Controllers;
+using YTA.DBDomain.Models;
 using YTA.Views;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.Window;
 
 namespace YTA
 {
@@ -24,6 +27,10 @@ namespace YTA
         Neither,
         Modeless
     }
+    public struct LoadedAccount
+    {
+        
+    }
     public partial class newui_2 : Form
     {
         //inject
@@ -37,12 +44,23 @@ namespace YTA
         private Guid? _currentEntryID = null; //is nullable as program doesnt load specific entry and itsid on load
         private EEMode isEntryMode = EEMode.Modeless;
         private EEMode isPrefabMode = EEMode.Modeless;
-
+        private string lastView = "";
+        private bool isYTAPIKeyPresent = false;
 
         //ctor
         public newui_2()
         {
+            //code boot
+            //- check if we have json
+            isYTAPIKeyPresent = _youtubeAPIController.CheckJSON();
+
+            //ui boot
             InitializeComponent();
+
+            //ui set
+            //- enable or disable login menu option
+            if (isYTAPIKeyPresent == false){menuAccounts_YTLogin.Enabled = false;}
+            else {menuAccounts_YTLogin.Enabled = true;}
         }
 
         //guielem
@@ -60,6 +78,134 @@ namespace YTA
         private void newui_2_Load(object sender, EventArgs e)
         {
             PanelManager("onLoad");
+            lastView = "onLoad";
+        }
+
+        private void menuProgram_MainView_Click(object sender, EventArgs e)
+        {
+            PanelManager("mainView");
+        }
+
+        private void menuProgram_Exit_Click(object sender, EventArgs e)
+        {
+            PanelManager("exitYTA");
+        }
+
+        private void menuProgram_OpLog_Click(object sender, EventArgs e)
+        {
+            PanelManager("notImplemented");
+        }
+
+        private void menuProgram_About_Click(object sender, EventArgs e)
+        {
+            PanelManager("notImplemented");
+        }
+
+        private void menuProgram_Help_Click(object sender, EventArgs e)
+        {
+            PanelManager("notImplemented");
+        }
+
+        /// <summary>
+        /// Opens file diealog to look up api key on pc. sets corresponding value in the controller.<br/> Is used by <br/> 2 - Accounts> 1 - Select YouTube API Key|
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void menuAccounts_YTAPIKey_Click(object sender, EventArgs e)
+        {
+            using OpenFileDialog getJson = new OpenFileDialog();
+            getJson.Title = "Locate your google app dev api key JSON";
+            getJson.Filter = "JSON files|*.json";
+            getJson.Multiselect = false;
+
+            DialogResult result = getJson.ShowDialog();
+
+            if (result == DialogResult.OK) { _youtubeAPIController.SetJSON(getJson.FileName); 
+            }
+            else
+            {
+                string title = "Infos";
+                string message = $"New JSON not set";
+                var MBresultJSON = MessageBox.Show(message, title, MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            isYTAPIKeyPresent = _youtubeAPIController.CheckJSON();
+            if (isYTAPIKeyPresent)
+            {
+                menuAccounts_YTLogin.Enabled = true;
+            }
+            else
+            {
+                menuAccounts_YTLogin.Enabled = false;
+            }
+            PanelManager(lastView); //reload last active view
+        }
+
+        private async void menuAccounts_YTLogin_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                menuAccounts_YTLogin.Enabled = false;
+                menuAccounts_YTLogin.Text = "Wait..";
+                YouTubeService ytServ = await _youtubeAPIController.GetYouTubeServiceAsync();
+                string title = "Infos";
+                string message = "Login Succeeded";
+                var result2 = MessageBox.Show(message, title, MessageBoxButtons.OK, MessageBoxIcon.Information);
+                YTLoggedUser channelInfo = await _youtubeAPIController.GetChannelDetails();
+                MainView.channelTitleBig.Text = channelInfo.ChannelName;
+                MainView.labelChannelName.Text = channelInfo.ChannelID;
+                MainView.subCount.Text = channelInfo.SubCount.ToString();
+                MainView.videoCount.Text = channelInfo.VideoCount.ToString();
+                MainView.channelViewCount.Text = channelInfo.ChannelViewCount.ToString();
+                LoadChannelThumbnail(channelInfo.AvatarLink);
+                //await GetYTCategories();
+                //await GetYTCategoriesPrefab();
+                //await GetUserLists();
+            }
+            catch (Exception ex)
+            {
+
+                string title = "Error";
+                string message = $"Login failed, see exception:\n\n+{ex.ToString()}";
+                var result2 = MessageBox.Show(message, title, MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            menuAccounts_YTLogin.Enabled = false;
+            //PanelManager(lastView);//reload last view
+        }
+
+
+        private void menuAccounts_YTLogOut_Click(object sender, EventArgs e)
+        {
+            PanelManager("notImplemented");
+        }
+
+        private void menuAccounts_QuickStats_Click(object sender, EventArgs e)
+        {
+            PanelManager("notImplemented");
+        }
+
+        private void menuAccounts_EraseCurrentOAuth_Click(object sender, EventArgs e)
+        {
+            PanelManager("notImplemented");
+        }
+
+        private void menuAccounts_InstagramAPIKey_Click(object sender, EventArgs e)
+        {
+            PanelManager("notImplemented");
+        }
+
+        private void menuAccounts_InstagramLogIn_Click(object sender, EventArgs e)
+        {
+            PanelManager("notImplemented");
+        }
+
+        private void menuAccounts_InstagramLogOut_Click(object sender, EventArgs e)
+        {
+            PanelManager("notImplemented");
+        }
+
+        private void menuPlugins_ManagePlugins_Click(object sender, EventArgs e)
+        {
+            PanelManager("notImplemented");
         }
 
         //funcs
@@ -168,75 +314,27 @@ namespace YTA
                     break;
             }
         }
-
-        private void menuProgram_MainView_Click(object sender, EventArgs e)
+        private void LoadChannelThumbnail(string avatarLink)
         {
-            PanelManager("mainView");
+            if (string.IsNullOrWhiteSpace(avatarLink))
+            {
+                MainView.pictureBoxYT.Image = null;
+                return;
+            }
+
+            try
+            {
+                using HttpClient client = new HttpClient();
+                byte[] imageBytes = client.GetByteArrayAsync(avatarLink).Result;
+                using MemoryStream memoryStream = new MemoryStream(imageBytes);
+                MainView.pictureBoxYT.Image?.Dispose();
+                MainView.pictureBoxYT.Image = Image.FromStream(memoryStream);
+            }
+            catch
+            {
+                MainView.pictureBoxYT.Image = null;
+            }
         }
 
-        private void menuProgram_Exit_Click(object sender, EventArgs e)
-        {
-            PanelManager("exitYTA");
-        }
-
-        private void menuProgram_OpLog_Click(object sender, EventArgs e)
-        {
-            PanelManager("notImplemented");
-        }
-
-        private void menuProgram_About_Click(object sender, EventArgs e)
-        {
-            PanelManager("notImplemented");
-        }
-
-        private void menuProgram_Help_Click(object sender, EventArgs e)
-        {
-            PanelManager("notImplemented");
-        }
-
-        private void menuAccounts_YTAPIKey_Click(object sender, EventArgs e)
-        {
-            PanelManager("notImplemented");
-        }
-
-        private void menuAccounts_YTLogin_Click(object sender, EventArgs e)
-        {
-            PanelManager("notImplemented");
-        }
-
-        private void menuAccounts_YTLogOut_Click(object sender, EventArgs e)
-        {
-            PanelManager("notImplemented");
-        }
-
-        private void menuAccounts_QuickStats_Click(object sender, EventArgs e)
-        {
-            PanelManager("notImplemented");
-        }
-
-        private void menuAccounts_EraseCurrentOAuth_Click(object sender, EventArgs e)
-        {
-            PanelManager("notImplemented");
-        }
-
-        private void menuAccounts_InstagramAPIKey_Click(object sender, EventArgs e)
-        {
-            PanelManager("notImplemented");
-        }
-
-        private void menuAccounts_InstagramLogIn_Click(object sender, EventArgs e)
-        {
-            PanelManager("notImplemented");
-        }
-
-        private void menuAccounts_InstagramLogOut_Click(object sender, EventArgs e)
-        {
-            PanelManager("notImplemented");
-        }
-
-        private void menuPlugins_ManagePlugins_Click(object sender, EventArgs e)
-        {
-            PanelManager("notImplemented");
-        }
     }
 }

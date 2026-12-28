@@ -146,6 +146,7 @@
             // 
             // menuAccounts_YTLogin
             // 
+            menuAccounts_YTLogin.Enabled = false;
             menuAccounts_YTLogin.Name = "menuAccounts_YTLogin";
             menuAccounts_YTLogin.Size = new Size(203, 22);
             menuAccounts_YTLogin.Text = "Log in";
@@ -329,7 +330,7 @@
             // menuPlugins_ManagePlugins
             // 
             menuPlugins_ManagePlugins.Name = "menuPlugins_ManagePlugins";
-            menuPlugins_ManagePlugins.Size = new Size(180, 22);
+            menuPlugins_ManagePlugins.Size = new Size(117, 22);
             menuPlugins_ManagePlugins.Text = "Manage";
             menuPlugins_ManagePlugins.Click += menuPlugins_ManagePlugins_Click;
             // 
@@ -344,30 +345,30 @@
             // loadSettingsToolStripMenuItem
             // 
             loadSettingsToolStripMenuItem.Name = "loadSettingsToolStripMenuItem";
-            loadSettingsToolStripMenuItem.Size = new Size(180, 22);
+            loadSettingsToolStripMenuItem.Size = new Size(161, 22);
             loadSettingsToolStripMenuItem.Text = "Load Settings";
             // 
             // saveSettingsToolStripMenuItem
             // 
             saveSettingsToolStripMenuItem.Name = "saveSettingsToolStripMenuItem";
-            saveSettingsToolStripMenuItem.Size = new Size(180, 22);
+            saveSettingsToolStripMenuItem.Size = new Size(161, 22);
             saveSettingsToolStripMenuItem.Text = "Save Settings";
             // 
             // toolStripSeparator5
             // 
             toolStripSeparator5.Name = "toolStripSeparator5";
-            toolStripSeparator5.Size = new Size(177, 6);
+            toolStripSeparator5.Size = new Size(158, 6);
             // 
             // runTickerToolStripMenuItem
             // 
             runTickerToolStripMenuItem.Name = "runTickerToolStripMenuItem";
-            runTickerToolStripMenuItem.Size = new Size(180, 22);
+            runTickerToolStripMenuItem.Size = new Size(161, 22);
             runTickerToolStripMenuItem.Text = "Run Ticker";
             // 
             // configureTickerToolStripMenuItem
             // 
             configureTickerToolStripMenuItem.Name = "configureTickerToolStripMenuItem";
-            configureTickerToolStripMenuItem.Size = new Size(180, 22);
+            configureTickerToolStripMenuItem.Size = new Size(161, 22);
             configureTickerToolStripMenuItem.Text = "Configure Ticker";
             // 
             // mainPanel

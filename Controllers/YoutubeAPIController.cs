@@ -30,7 +30,8 @@ namespace YTA.Controllers
     public class YoutubeAPIController
     {
         private const string AppName = "YTA";
-        private const string YTSdata = "YTAPIDATA\\ycs.json";
+        private string YTSdata = $"YTAPIDATA\\ycs.json";
+
 
         /// <summary>
         /// login method
@@ -359,6 +360,15 @@ namespace YTA.Controllers
             var req = ytServ.PlaylistItems.Insert(thisAssignees, "snippet");
             await req.ExecuteAsync();
             }    
+        }
+
+        public void SetJSON(string path)
+        {
+            YTSdata = path;
+        }
+        public bool CheckJSON()
+        {
+            return File.Exists(YTSdata);
         }
     }
 }
