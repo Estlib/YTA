@@ -44,8 +44,12 @@ namespace YTA
         private Guid? _currentEntryID = null; //is nullable as program doesnt load specific entry and itsid on load
         private EEMode isEntryMode = EEMode.Modeless;
         private EEMode isPrefabMode = EEMode.Modeless;
+        // // views
         private string lastView = "";
+        private readonly MainView _mainView = new MainView();
+        // // general
         private bool isYTAPIKeyPresent = false;
+
 
         //ctor
         public newui_2()
@@ -151,15 +155,17 @@ namespace YTA
                 string message = "Login Succeeded";
                 var result2 = MessageBox.Show(message, title, MessageBoxButtons.OK, MessageBoxIcon.Information);
                 YTLoggedUser channelInfo = await _youtubeAPIController.GetChannelDetails();
-                MainView.channelTitleBig.Text = channelInfo.ChannelName;
-                MainView.labelChannelName.Text = channelInfo.ChannelID;
-                MainView.subCount.Text = channelInfo.SubCount.ToString();
-                MainView.videoCount.Text = channelInfo.VideoCount.ToString();
-                MainView.channelViewCount.Text = channelInfo.ChannelViewCount.ToString();
+                _mainView.channelTitleBig.Text = channelInfo.ChannelName;
+                _mainView.labelChannelName.Text = channelInfo.ChannelID;
+                _mainView.subCount.Text = channelInfo.SubCount.ToString();
+                _mainView.videoCount.Text = channelInfo.VideoCount.ToString();
+                _mainView.channelViewCount.Text = channelInfo.ChannelViewCount.ToString();
                 LoadChannelThumbnail(channelInfo.AvatarLink);
                 //await GetYTCategories();
                 //await GetYTCategoriesPrefab();
                 //await GetUserLists();
+                menuAccounts_YTLogin.Text = "Logged in";
+                menuAccounts_YTLogOut.Enabled = true;
             }
             catch (Exception ex)
             {
@@ -167,15 +173,31 @@ namespace YTA
                 string title = "Error";
                 string message = $"Login failed, see exception:\n\n+{ex.ToString()}";
                 var result2 = MessageBox.Show(message, title, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                menuAccounts_YTLogin.Enabled = true;
             }
-            menuAccounts_YTLogin.Enabled = false;
-            //PanelManager(lastView);//reload last view
+            
+            PanelManager(lastView);//reload last view
         }
 
 
-        private void menuAccounts_YTLogOut_Click(object sender, EventArgs e)
+        private async void menuAccounts_YTLogOut_Click(object sender, EventArgs e)
         {
-            PanelManager("notImplemented");
+            await _youtubeAPIController.DiscardYoutubeOAuthToken();
+            _mainView.channelTitleBig.Text = "none";
+            _mainView.labelChannelName.Text = ".";
+            _mainView.subCount.Text = "0";
+            _mainView.videoCount.Text = "0";
+            _mainView.channelViewCount.Text = "0";
+            _mainView.pictureBoxYT.Image?.Dispose();
+            _mainView.pictureBoxYT.Image = null;
+            //CONFIMPL - selectors for message box and/or action log
+            string title = "Warnings";
+            string message = "You are logged out.";
+            var result2 = MessageBox.Show(message, title, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            menuAccounts_YTLogin.Enabled = true;
+            menuAccounts_YTLogOut.Enabled = false;
+
+            PanelManager(lastView);
         }
 
         private void menuAccounts_QuickStats_Click(object sender, EventArgs e)
@@ -299,7 +321,7 @@ namespace YTA
                 //Main view (same as onload)
                 case "onLoad":
                 case "mainView":
-                    mainPanel.Controls.Add(new MainView());
+                    mainPanel.Controls.Add(_mainView);
                     break;
 
                 //implementation unknown
@@ -318,7 +340,7 @@ namespace YTA
         {
             if (string.IsNullOrWhiteSpace(avatarLink))
             {
-                MainView.pictureBoxYT.Image = null;
+                _mainView.pictureBoxYT.Image = null;
                 return;
             }
 
@@ -327,12 +349,12 @@ namespace YTA
                 using HttpClient client = new HttpClient();
                 byte[] imageBytes = client.GetByteArrayAsync(avatarLink).Result;
                 using MemoryStream memoryStream = new MemoryStream(imageBytes);
-                MainView.pictureBoxYT.Image?.Dispose();
-                MainView.pictureBoxYT.Image = Image.FromStream(memoryStream);
+                _mainView.pictureBoxYT.Image?.Dispose();
+                _mainView.pictureBoxYT.Image = Image.FromStream(memoryStream);
             }
             catch
             {
-                MainView.pictureBoxYT.Image = null;
+                _mainView.pictureBoxYT.Image = null;
             }
         }
 

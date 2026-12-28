@@ -364,7 +364,7 @@
 
         private Panel ytUserPanel;
         private Label label1;
-        public static PictureBox pictureBox1;
+        public PictureBox pictureBox1;
         private Label label5;
         private Label label3;
         private Label label4;
@@ -382,12 +382,12 @@
         private Label label15;
         private PictureBox pictureBoxInstagram;
         private Label accountNameBig;
-        public static Label subCount;
-        public static Label videoCount;
-        public static Label joinsCount;
-        public static Label channelViewCount;
-        public static PictureBox pictureBoxYT;
-        public static Label labelChannelName;
-        public static Label channelTitleBig;
+        public Label subCount;
+        public Label videoCount;
+        public Label joinsCount;
+        public Label channelViewCount;
+        public PictureBox pictureBoxYT;
+        public Label labelChannelName;
+        public Label channelTitleBig;
     }
 }
