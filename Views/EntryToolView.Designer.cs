@@ -30,7 +30,7 @@
         {
             label1 = new Label();
             cboxWhichPrefab = new ComboBox();
-            label2 = new Label();
+            labelSetMediaType = new Label();
             cboxMediaType = new ComboBox();
             label3 = new Label();
             dateTimePicker1 = new DateTimePicker();
@@ -39,8 +39,8 @@
             tboxVideopath = new TextBox();
             tboxImagepath = new TextBox();
             btnImageBrowser = new Button();
-            label5 = new Label();
-            label6 = new Label();
+            labelSelectVideoFile = new Label();
+            labelSelectThumbnailImage = new Label();
             radioPrivate = new RadioButton();
             radioUnlisted = new RadioButton();
             radioPublic = new RadioButton();
@@ -50,18 +50,18 @@
             tickChild = new CheckBox();
             cboxCategory = new ComboBox();
             label8 = new Label();
-            label9 = new Label();
+            labelTitle = new Label();
             tboxTitle = new TextBox();
             label10 = new Label();
             charCount = new Label();
-            label11 = new Label();
+            labelDescription = new Label();
             tboxDescription = new TextBox();
             descCount = new Label();
             label13 = new Label();
             tboxTags = new TextBox();
-            label12 = new Label();
+            tagsCount = new Label();
             label14 = new Label();
-            label15 = new Label();
+            labelTags = new Label();
             checkBox1 = new CheckBox();
             checkBox2 = new CheckBox();
             fboxPlaylists = new FlowLayoutPanel();
@@ -87,15 +87,15 @@
             cboxWhichPrefab.Size = new Size(272, 23);
             cboxWhichPrefab.TabIndex = 23;
             // 
-            // label2
+            // labelSetMediaType
             // 
-            label2.AutoSize = true;
-            label2.ForeColor = Color.White;
-            label2.Location = new Point(369, 3);
-            label2.Name = "label2";
-            label2.Size = new Size(88, 15);
-            label2.TabIndex = 24;
-            label2.Text = "Set media type:";
+            labelSetMediaType.AutoSize = true;
+            labelSetMediaType.ForeColor = Color.White;
+            labelSetMediaType.Location = new Point(369, 3);
+            labelSetMediaType.Name = "labelSetMediaType";
+            labelSetMediaType.Size = new Size(88, 15);
+            labelSetMediaType.TabIndex = 24;
+            labelSetMediaType.Text = "Set media type:";
             // 
             // cboxMediaType
             // 
@@ -186,25 +186,25 @@
             btnImageBrowser.Click += btnImageBrowser_Click;
             btnImageBrowser.Paint += btnImageBrowser_Paint;
             // 
-            // label5
+            // labelSelectVideoFile
             // 
-            label5.AutoSize = true;
-            label5.ForeColor = Color.White;
-            label5.Location = new Point(3, 41);
-            label5.Name = "label5";
-            label5.Size = new Size(92, 15);
-            label5.TabIndex = 34;
-            label5.Text = "Select video file:";
+            labelSelectVideoFile.AutoSize = true;
+            labelSelectVideoFile.ForeColor = Color.White;
+            labelSelectVideoFile.Location = new Point(3, 41);
+            labelSelectVideoFile.Name = "labelSelectVideoFile";
+            labelSelectVideoFile.Size = new Size(92, 15);
+            labelSelectVideoFile.TabIndex = 34;
+            labelSelectVideoFile.Text = "Select video file:";
             // 
-            // label6
+            // labelSelectThumbnailImage
             // 
-            label6.AutoSize = true;
-            label6.ForeColor = Color.White;
-            label6.Location = new Point(168, 41);
-            label6.Name = "label6";
-            label6.Size = new Size(135, 15);
-            label6.TabIndex = 35;
-            label6.Text = "Select thumbnail image:";
+            labelSelectThumbnailImage.AutoSize = true;
+            labelSelectThumbnailImage.ForeColor = Color.White;
+            labelSelectThumbnailImage.Location = new Point(168, 41);
+            labelSelectThumbnailImage.Name = "labelSelectThumbnailImage";
+            labelSelectThumbnailImage.Size = new Size(135, 15);
+            labelSelectThumbnailImage.TabIndex = 35;
+            labelSelectThumbnailImage.Text = "Select thumbnail image:";
             // 
             // radioPrivate
             // 
@@ -303,15 +303,15 @@
             label8.TabIndex = 44;
             label8.Text = "Select category:";
             // 
-            // label9
+            // labelTitle
             // 
-            label9.AutoSize = true;
-            label9.ForeColor = Color.White;
-            label9.Location = new Point(0, 198);
-            label9.Name = "label9";
-            label9.Size = new Size(32, 15);
-            label9.TabIndex = 45;
-            label9.Text = "Title:";
+            labelTitle.AutoSize = true;
+            labelTitle.ForeColor = Color.White;
+            labelTitle.Location = new Point(0, 198);
+            labelTitle.Name = "labelTitle";
+            labelTitle.Size = new Size(32, 15);
+            labelTitle.TabIndex = 45;
+            labelTitle.Text = "Title:";
             // 
             // tboxTitle
             // 
@@ -320,6 +320,7 @@
             tboxTitle.PlaceholderText = "Video title";
             tboxTitle.Size = new Size(590, 23);
             tboxTitle.TabIndex = 46;
+            tboxTitle.TextChanged += tboxTitle_TextChanged;
             // 
             // label10
             // 
@@ -333,23 +334,24 @@
             // 
             // charCount
             // 
-            charCount.AutoSize = true;
+            charCount.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             charCount.ForeColor = Color.White;
-            charCount.Location = new Point(737, 198);
+            charCount.Location = new Point(713, 198);
             charCount.Name = "charCount";
-            charCount.Size = new Size(36, 15);
+            charCount.Size = new Size(60, 15);
             charCount.TabIndex = 48;
             charCount.Text = "0/100";
+            charCount.TextAlign = ContentAlignment.MiddleRight;
             // 
-            // label11
+            // labelDescription
             // 
-            label11.AutoSize = true;
-            label11.ForeColor = Color.White;
-            label11.Location = new Point(0, 228);
-            label11.Name = "label11";
-            label11.Size = new Size(70, 15);
-            label11.TabIndex = 49;
-            label11.Text = "Description:";
+            labelDescription.AutoSize = true;
+            labelDescription.ForeColor = Color.White;
+            labelDescription.Location = new Point(0, 228);
+            labelDescription.Name = "labelDescription";
+            labelDescription.Size = new Size(70, 15);
+            labelDescription.TabIndex = 49;
+            labelDescription.Text = "Description:";
             // 
             // tboxDescription
             // 
@@ -361,22 +363,25 @@
             tboxDescription.ScrollBars = ScrollBars.Both;
             tboxDescription.Size = new Size(490, 95);
             tboxDescription.TabIndex = 50;
+            tboxDescription.TextChanged += tboxDescription_TextChanged;
             // 
             // descCount
             // 
-            descCount.AutoSize = true;
+            descCount.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             descCount.ForeColor = Color.White;
-            descCount.Location = new Point(451, 228);
+            descCount.ImageAlign = ContentAlignment.MiddleRight;
+            descCount.Location = new Point(423, 228);
             descCount.Name = "descCount";
-            descCount.Size = new Size(42, 15);
+            descCount.Size = new Size(70, 15);
             descCount.TabIndex = 52;
             descCount.Text = "0/5000";
+            descCount.TextAlign = ContentAlignment.MiddleRight;
             // 
             // label13
             // 
             label13.AutoSize = true;
             label13.ForeColor = Color.White;
-            label13.Location = new Point(354, 228);
+            label13.Location = new Point(346, 228);
             label13.Name = "label13";
             label13.Size = new Size(66, 15);
             label13.TabIndex = 51;
@@ -391,16 +396,18 @@
             tboxTags.ScrollBars = ScrollBars.Vertical;
             tboxTags.Size = new Size(274, 95);
             tboxTags.TabIndex = 53;
+            tboxTags.TextChanged += tboxTags_TextChanged;
             // 
-            // label12
+            // tagsCount
             // 
-            label12.AutoSize = true;
-            label12.ForeColor = Color.White;
-            label12.Location = new Point(737, 228);
-            label12.Name = "label12";
-            label12.Size = new Size(36, 15);
-            label12.TabIndex = 56;
-            label12.Text = "0/500";
+            tagsCount.ForeColor = Color.White;
+            tagsCount.Location = new Point(713, 228);
+            tagsCount.Name = "tagsCount";
+            tagsCount.Size = new Size(60, 15);
+            tagsCount.TabIndex = 56;
+            tagsCount.Text = "0/500";
+            tagsCount.TextAlign = ContentAlignment.MiddleRight;
+            tagsCount.TextChanged += tagsCount_TextChanged;
             // 
             // label14
             // 
@@ -412,15 +419,15 @@
             label14.TabIndex = 55;
             label14.Text = "Characters:";
             // 
-            // label15
+            // labelTags
             // 
-            label15.AutoSize = true;
-            label15.ForeColor = Color.White;
-            label15.Location = new Point(499, 228);
-            label15.Name = "label15";
-            label15.Size = new Size(66, 15);
-            label15.TabIndex = 54;
-            label15.Text = "Video Tags:";
+            labelTags.AutoSize = true;
+            labelTags.ForeColor = Color.White;
+            labelTags.Location = new Point(499, 228);
+            labelTags.Name = "labelTags";
+            labelTags.Size = new Size(66, 15);
+            labelTags.TabIndex = 54;
+            labelTags.Text = "Video Tags:";
             // 
             // checkBox1
             // 
@@ -470,6 +477,7 @@
             btnAddEntry.TabIndex = 61;
             btnAddEntry.Text = "Add Entry";
             btnAddEntry.UseVisualStyleBackColor = true;
+            btnAddEntry.Click += btnAddEntry_Click;
             // 
             // EntryToolView
             // 
@@ -481,18 +489,18 @@
             Controls.Add(fboxPlaylists);
             Controls.Add(checkBox2);
             Controls.Add(checkBox1);
-            Controls.Add(label12);
+            Controls.Add(tagsCount);
             Controls.Add(label14);
-            Controls.Add(label15);
+            Controls.Add(labelTags);
             Controls.Add(tboxTags);
             Controls.Add(descCount);
             Controls.Add(label13);
             Controls.Add(tboxDescription);
-            Controls.Add(label11);
+            Controls.Add(labelDescription);
             Controls.Add(charCount);
             Controls.Add(label10);
             Controls.Add(tboxTitle);
-            Controls.Add(label9);
+            Controls.Add(labelTitle);
             Controls.Add(label8);
             Controls.Add(cboxCategory);
             Controls.Add(tickProduct);
@@ -502,8 +510,8 @@
             Controls.Add(radioPublic);
             Controls.Add(radioUnlisted);
             Controls.Add(radioPrivate);
-            Controls.Add(label6);
-            Controls.Add(label5);
+            Controls.Add(labelSelectThumbnailImage);
+            Controls.Add(labelSelectVideoFile);
             Controls.Add(btnImageBrowser);
             Controls.Add(tboxImagepath);
             Controls.Add(btnFileBrowser);
@@ -512,7 +520,7 @@
             Controls.Add(dateTimePicker1);
             Controls.Add(label3);
             Controls.Add(cboxMediaType);
-            Controls.Add(label2);
+            Controls.Add(labelSetMediaType);
             Controls.Add(cboxWhichPrefab);
             Controls.Add(label1);
             Name = "EntryToolView";
@@ -525,7 +533,7 @@
 
         private Label label1;
         private ComboBox cboxWhichPrefab;
-        private Label label2;
+        private Label labelSetMediaType;
         private ComboBox cboxMediaType;
         private Label label3;
         private DateTimePicker dateTimePicker1;
@@ -534,8 +542,8 @@
         private TextBox tboxVideopath;
         private TextBox tboxImagepath;
         private Button btnImageBrowser;
-        private Label label5;
-        private Label label6;
+        private Label labelSelectVideoFile;
+        private Label labelSelectThumbnailImage;
         private RadioButton radioPrivate;
         private RadioButton radioUnlisted;
         private RadioButton radioPublic;
@@ -544,18 +552,18 @@
         private CheckBox tickRobot;
         private CheckBox tickChild;
         private Label label8;
-        private Label label9;
+        private Label labelTitle;
         private TextBox tboxTitle;
         private Label label10;
         private Label charCount;
-        private Label label11;
+        private Label labelDescription;
         private TextBox tboxDescription;
         private Label descCount;
         private Label label13;
         private TextBox tboxTags;
-        private Label label12;
+        private Label tagsCount;
         private Label label14;
-        private Label label15;
+        private Label labelTags;
         private CheckBox checkBox1;
         private CheckBox checkBox2;
         private Label label16;

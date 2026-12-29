@@ -20,6 +20,9 @@ namespace YTA.Views
             InitializeComponent();
             SetupComboEnum();
         }
+        //vars
+        bool isSaveAllowed = true;
+
         //ui code
         private void cboxMediaType_SelectedIndexChanged(object sender, EventArgs e)
         {
@@ -113,5 +116,158 @@ namespace YTA.Views
             cboxMediaType.DataSource = Enum.GetValues(typeof(MediaType));
         }
 
+        private void tboxTitle_TextChanged(object sender, EventArgs e)
+        {
+            int count = tboxTitle.Text.Length;
+            charCount.Text = count.ToString() + "/100";
+            if (count > 100)
+            {
+                charCount.ForeColor = Color.Red;
+            }
+            else
+            {
+                charCount.ForeColor = Color.White;
+            }
+        }
+
+        private void tboxDescription_TextChanged(object sender, EventArgs e)
+        {
+            int count = tboxDescription.Text.Length;
+            descCount.Text = count.ToString() + "/5000";
+            if (count > 5000)
+            {
+                descCount.ForeColor = Color.Red;
+            }
+            else
+            {
+                descCount.ForeColor = Color.White;
+            }
+        }
+
+        private void tagsCount_TextChanged(object sender, EventArgs e)
+        {
+            //error, do not use
+        }
+
+        private void tboxTags_TextChanged(object sender, EventArgs e)
+        {
+            int count = tboxTags.Text.Length;
+            tagsCount.Text = count.ToString() + "/500";
+            if (count > 500)
+            {
+                tagsCount.ForeColor = Color.Red;
+            }
+            else
+            {
+                tagsCount.ForeColor = Color.White;
+            }
+        }
+
+        private void btnAddEntry_Click(object sender, EventArgs e)
+        {
+            isSaveAllowed = true;
+            //check for any other errors:
+            if (tboxTags.Text.Length > 500)
+            {
+                isSaveAllowed = false;
+            }
+            
+            if (tboxDescription.Text.Length > 5000)
+            {
+                isSaveAllowed = false;
+            }
+
+            if (tboxTitle.Text.Length > 100)
+            {
+                isSaveAllowed = false;
+            }
+
+            if (cboxMediaType.SelectedItem == null)
+            {
+                isSaveAllowed = false;
+                labelSetMediaType.ForeColor = Color.Red;
+            }
+            else
+            {
+                labelSetMediaType.ForeColor = Color.White;
+            }
+            if (radioPrivate.Checked == false && radioPublic.Checked == false && radioUnlisted.Checked == false) 
+            { 
+                isSaveAllowed = false;
+                radioPrivate.ForeColor = Color.Red;
+                radioUnlisted.ForeColor = Color.Red;
+                radioPublic.ForeColor = Color.Red;
+            }
+            else
+            {
+                radioPrivate.ForeColor = Color.White;
+                radioUnlisted.ForeColor = Color.White;
+                radioPublic.ForeColor = Color.White;
+            }
+            if (string.IsNullOrWhiteSpace(tboxVideopath.Text) || !File.Exists(tboxVideopath.Text))
+            {
+                isSaveAllowed = false;
+                labelSelectVideoFile.ForeColor = Color.Red;
+            }
+            else
+            {
+                labelSelectVideoFile.ForeColor = Color.White;
+            }
+            if (string.IsNullOrWhiteSpace(tboxImagepath.Text)||!File.Exists(tboxImagepath.Text))
+            {
+                labelSelectThumbnailImage.ForeColor = Color.Orange;
+            }
+            else
+            {
+                labelSelectThumbnailImage.ForeColor = Color.White;
+            }
+            if (tboxTitle.Text.Length == 0 || string.IsNullOrWhiteSpace(tboxTitle.Text))
+            {
+                isSaveAllowed = false;
+                labelTitle.ForeColor = Color.Red;
+            }
+            else
+            {
+                labelTitle.ForeColor = Color.White;
+            }
+            if (tboxTags.Text.Length == 0 || string.IsNullOrWhiteSpace(tboxTags.Text))
+            {
+                isSaveAllowed = false;
+                labelTags.ForeColor = Color.Red;
+            }
+            else
+            {
+                labelTags.ForeColor = Color.White;
+            }
+            if (tboxDescription.Text.Length == 0 || string.IsNullOrWhiteSpace(tboxDescription.Text))
+            {
+                isSaveAllowed = false;
+                labelDescription.ForeColor = Color.Red;
+            }
+            else
+            {
+                labelDescription.ForeColor = Color.White;
+            }
+
+
+            //block when errors are found
+            if (isSaveAllowed == false)
+            {
+                string title = "Error";
+                string message = $"Your entry data has errors.\nPlease check and try again.";
+                var result = MessageBox.Show(message, title, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            //if no error, save
+            //thumbnail warning
+            if (string.IsNullOrWhiteSpace(tboxImagepath.Text) || !File.Exists(tboxImagepath.Text))
+            {
+                DialogResult result = MessageBox.Show("While you can upload without a\nthumbnail, it is recommended\nto have a custom one anyway.\nCancel and add one?", "Thumbnail missing", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+                if (result == DialogResult.Yes)
+                {
+                    return;
+                }
+            }
+        }
     }
 }

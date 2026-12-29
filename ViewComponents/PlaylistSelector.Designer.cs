@@ -36,7 +36,7 @@
             // 
             tickPlaylist.AutoSize = true;
             tickPlaylist.ForeColor = Color.White;
-            tickPlaylist.Location = new Point(3, 3);
+            tickPlaylist.Location = new Point(3, 0);
             tickPlaylist.Name = "tickPlaylist";
             tickPlaylist.Size = new Size(88, 19);
             tickPlaylist.TabIndex = 0;
@@ -47,7 +47,7 @@
             // 
             labelVideoCount.AutoSize = true;
             labelVideoCount.ForeColor = Color.White;
-            labelVideoCount.Location = new Point(3, 76);
+            labelVideoCount.Location = new Point(3, 85);
             labelVideoCount.Name = "labelVideoCount";
             labelVideoCount.Size = new Size(50, 15);
             labelVideoCount.TabIndex = 1;
@@ -64,6 +64,7 @@
             Name = "PlaylistSelector";
             Size = new Size(176, 100);
             Tag = "playlist";
+            Paint += PlaylistSelector_Paint;
             ResumeLayout(false);
             PerformLayout();
         }

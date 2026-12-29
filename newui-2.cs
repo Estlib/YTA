@@ -289,6 +289,7 @@ namespace YTA
                         card.labelVideoCount.Text += "s";
                     }
                     card.BackgroundImage = new Bitmap(image);
+                    card.BackgroundImageLayout = ImageLayout.Zoom;
                     //Control card = ListCard(list);
                     //Control card2 = ListCard(list);
                     _entryToolView.fboxPlaylists.Controls.Add(card);
