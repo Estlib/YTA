@@ -552,6 +552,7 @@ namespace YTA
             cboxCategory.Name = "cboxCategory";
             cboxCategory.Size = new Size(212, 23);
             cboxCategory.TabIndex = 16;
+            cboxCategory.SelectedIndexChanged += cboxCategory_SelectedIndexChanged;
             // 
             // btnAddEntry
             // 

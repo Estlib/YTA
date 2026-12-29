@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -164,9 +165,9 @@ namespace YTA
                 _mainView.videoCount.Text = channelInfo.VideoCount.ToString();
                 _mainView.channelViewCount.Text = channelInfo.ChannelViewCount.ToString();
                 LoadChannelThumbnail(channelInfo.AvatarLink);
-                //await GetYTCategories();
+                await GetYTCategories();
                 //await GetYTCategoriesPrefab();
-                //await GetUserLists();
+                await GetUserLists();
                 menuAccounts_YTLogin.Text = "Logged in";
                 menuAccounts_YTLogOut.Enabled = true;
                 //enable functions
@@ -265,6 +266,39 @@ namespace YTA
         }
 
         //funcs
+        private async Task GetUserLists()
+        {
+            try
+            {
+                List<YTPlaylist> myLists = await _youtubeAPIController.GetLists();
+                _entryToolView.fboxPlaylists.Controls.Clear();
+
+                foreach (var list in myLists)
+                {
+                    //rewrite card display
+
+                    //Control card = ListCard(list);
+                    //Control card2 = ListCard(list);
+                    //fboxPlaylists.Controls.Add(card);
+                    //fboxLists_PF.Controls.Add(card2);
+                }
+            }
+            catch (Exception ex)
+            {
+                string title = "Error";
+                string message = $"idk wat de fuk wrong, lookie:\n\n{ex.Message}";
+                var result = MessageBox.Show(message, title, MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+        private async Task GetYTCategories()
+        {
+            string myRegion = RegionInfo.CurrentRegion.TwoLetterISORegionName;
+            List<YTCategory> categories = await _youtubeAPIController.GetCategories(myRegion);
+
+            _entryToolView.cboxCategory.DisplayMember = "Name";
+            _entryToolView.cboxCategory.ValueMember = "ID";
+            _entryToolView.cboxCategory.DataSource = categories;
+        }
         private async Task YTLogOut_LogOutProcedure()
         {
             await _youtubeAPIController.DiscardYoutubeOAuthToken();

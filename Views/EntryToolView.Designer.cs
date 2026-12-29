@@ -137,13 +137,21 @@
             // 
             // btnFileBrowser
             // 
+            btnFileBrowser.BackColor = Color.Transparent;
+            btnFileBrowser.FlatAppearance.BorderColor = Color.White;
+            btnFileBrowser.FlatAppearance.MouseDownBackColor = Color.Transparent;
+            btnFileBrowser.FlatAppearance.MouseOverBackColor = Color.Transparent;
+            btnFileBrowser.FlatStyle = FlatStyle.Flat;
+            btnFileBrowser.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            btnFileBrowser.ForeColor = Color.White;
             btnFileBrowser.Location = new Point(3, 59);
             btnFileBrowser.Name = "btnFileBrowser";
             btnFileBrowser.Size = new Size(160, 90);
             btnFileBrowser.TabIndex = 31;
             btnFileBrowser.Text = "Browse...";
-            btnFileBrowser.UseVisualStyleBackColor = true;
+            btnFileBrowser.UseVisualStyleBackColor = false;
             btnFileBrowser.Click += btnFileBrowser_Click;
+            btnFileBrowser.Paint += btnFileBrowser_Paint;
             // 
             // tboxVideopath
             // 
@@ -163,12 +171,20 @@
             // 
             // btnImageBrowser
             // 
+            btnImageBrowser.FlatAppearance.BorderColor = Color.White;
+            btnImageBrowser.FlatAppearance.MouseDownBackColor = Color.Transparent;
+            btnImageBrowser.FlatAppearance.MouseOverBackColor = Color.Transparent;
+            btnImageBrowser.FlatStyle = FlatStyle.Flat;
+            btnImageBrowser.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            btnImageBrowser.ForeColor = Color.White;
             btnImageBrowser.Location = new Point(168, 59);
             btnImageBrowser.Name = "btnImageBrowser";
             btnImageBrowser.Size = new Size(160, 90);
             btnImageBrowser.TabIndex = 33;
             btnImageBrowser.Text = "Browse...";
             btnImageBrowser.UseVisualStyleBackColor = true;
+            btnImageBrowser.Click += btnImageBrowser_Click;
+            btnImageBrowser.Paint += btnImageBrowser_Paint;
             // 
             // label5
             // 
@@ -527,7 +543,6 @@
         private CheckBox tickProduct;
         private CheckBox tickRobot;
         private CheckBox tickChild;
-        private ComboBox cboxCategory;
         private Label label8;
         private Label label9;
         private TextBox tboxTitle;
@@ -543,8 +558,9 @@
         private Label label15;
         private CheckBox checkBox1;
         private CheckBox checkBox2;
-        private FlowLayoutPanel fboxPlaylists;
         private Label label16;
         private Button btnAddEntry;
+        public ComboBox cboxCategory;
+        public FlowLayoutPanel fboxPlaylists;
     }
 }

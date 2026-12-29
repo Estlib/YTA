@@ -60,9 +60,48 @@ namespace YTA.Views
 
                 tboxVideopath.Text = dialog.FileName;
                 var thumbnail = await Task.Run(() => ShellThumbnail.GetThumbnail(dialog.FileName));
-                btnFileBrowser.Image = thumbnail;
+                btnFileBrowser.BackgroundImage = thumbnail;
+                btnFileBrowser.BackgroundImageLayout = ImageLayout.Zoom;
             }
         }
+        private async void btnImageBrowser_Click(object sender, EventArgs e)
+        {
+            using OpenFileDialog dialog = new OpenFileDialog();
+
+            dialog.Title = "Select image/thumbnail file";
+            dialog.Filter = "Image files|*.jpg;*.jpeg;*.png;*.webp|All files|*.*";
+            dialog.Multiselect = false;
+
+            if (dialog.ShowDialog() == DialogResult.OK)
+            {
+                tboxImagepath.Text = dialog.FileName;
+                var thumbnail = await Task.Run(() => ShellThumbnail.GetThumbnail(dialog.FileName));
+                btnImageBrowser.BackgroundImage = thumbnail;
+                btnImageBrowser.BackgroundImageLayout = ImageLayout.Zoom;
+            }
+        }
+
+        //painters
+        private void btnFileBrowser_Paint(object sender, PaintEventArgs e)
+        {
+            //define box
+            Rectangle rectangle = new Rectangle(45, 30, 70, 30);
+            //color the box
+            using SolidBrush fill = new SolidBrush(Color.FromArgb(153, 255, 255, 255));
+            //use it
+            e.Graphics.FillRectangle(fill, rectangle);
+        }
+
+        private void btnImageBrowser_Paint(object sender, PaintEventArgs e)
+        {
+            //define box
+            Rectangle rectangle = new Rectangle(45, 30, 70, 30);
+            //color the box
+            using SolidBrush fill = new SolidBrush(Color.FromArgb(153, 255, 255, 255));
+            //use it
+            e.Graphics.FillRectangle(fill, rectangle);
+        }
+
         //form helpers
         private double DurationCheck(string fileName)
         {
@@ -73,5 +112,6 @@ namespace YTA.Views
         {
             cboxMediaType.DataSource = Enum.GetValues(typeof(MediaType));
         }
+
     }
 }

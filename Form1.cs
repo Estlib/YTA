@@ -2002,5 +2002,10 @@ namespace YTA
             newui_2 form = new newui_2();
             form.Show();
         }
+
+        private void cboxCategory_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }
