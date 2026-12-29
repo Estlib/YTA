@@ -41,9 +41,9 @@
             btnImageBrowser = new Button();
             label5 = new Label();
             label6 = new Label();
-            radioButton1 = new RadioButton();
-            radioButton2 = new RadioButton();
-            radioButton3 = new RadioButton();
+            radioPrivate = new RadioButton();
+            radioUnlisted = new RadioButton();
+            radioPublic = new RadioButton();
             label7 = new Label();
             tickProduct = new CheckBox();
             tickRobot = new CheckBox();
@@ -104,6 +104,7 @@
             cboxMediaType.Name = "cboxMediaType";
             cboxMediaType.Size = new Size(78, 23);
             cboxMediaType.TabIndex = 25;
+            cboxMediaType.SelectedIndexChanged += cboxMediaType_SelectedIndexChanged;
             // 
             // label3
             // 
@@ -142,6 +143,7 @@
             btnFileBrowser.TabIndex = 31;
             btnFileBrowser.Text = "Browse...";
             btnFileBrowser.UseVisualStyleBackColor = true;
+            btnFileBrowser.Click += btnFileBrowser_Click;
             // 
             // tboxVideopath
             // 
@@ -188,41 +190,41 @@
             label6.TabIndex = 35;
             label6.Text = "Select thumbnail image:";
             // 
-            // radioButton1
+            // radioPrivate
             // 
-            radioButton1.AutoSize = true;
-            radioButton1.ForeColor = Color.White;
-            radioButton1.Location = new Point(354, 59);
-            radioButton1.Name = "radioButton1";
-            radioButton1.Size = new Size(61, 19);
-            radioButton1.TabIndex = 36;
-            radioButton1.TabStop = true;
-            radioButton1.Text = "Private";
-            radioButton1.UseVisualStyleBackColor = true;
+            radioPrivate.AutoSize = true;
+            radioPrivate.ForeColor = Color.White;
+            radioPrivate.Location = new Point(354, 59);
+            radioPrivate.Name = "radioPrivate";
+            radioPrivate.Size = new Size(61, 19);
+            radioPrivate.TabIndex = 36;
+            radioPrivate.TabStop = true;
+            radioPrivate.Text = "Private";
+            radioPrivate.UseVisualStyleBackColor = true;
             // 
-            // radioButton2
+            // radioUnlisted
             // 
-            radioButton2.AutoSize = true;
-            radioButton2.ForeColor = Color.White;
-            radioButton2.Location = new Point(354, 79);
-            radioButton2.Name = "radioButton2";
-            radioButton2.Size = new Size(68, 19);
-            radioButton2.TabIndex = 37;
-            radioButton2.TabStop = true;
-            radioButton2.Text = "Unlisted";
-            radioButton2.UseVisualStyleBackColor = true;
+            radioUnlisted.AutoSize = true;
+            radioUnlisted.ForeColor = Color.White;
+            radioUnlisted.Location = new Point(354, 79);
+            radioUnlisted.Name = "radioUnlisted";
+            radioUnlisted.Size = new Size(68, 19);
+            radioUnlisted.TabIndex = 37;
+            radioUnlisted.TabStop = true;
+            radioUnlisted.Text = "Unlisted";
+            radioUnlisted.UseVisualStyleBackColor = true;
             // 
-            // radioButton3
+            // radioPublic
             // 
-            radioButton3.AutoSize = true;
-            radioButton3.ForeColor = Color.White;
-            radioButton3.Location = new Point(354, 99);
-            radioButton3.Name = "radioButton3";
-            radioButton3.Size = new Size(58, 19);
-            radioButton3.TabIndex = 38;
-            radioButton3.TabStop = true;
-            radioButton3.Text = "Public";
-            radioButton3.UseVisualStyleBackColor = true;
+            radioPublic.AutoSize = true;
+            radioPublic.ForeColor = Color.White;
+            radioPublic.Location = new Point(354, 99);
+            radioPublic.Name = "radioPublic";
+            radioPublic.Size = new Size(58, 19);
+            radioPublic.TabIndex = 38;
+            radioPublic.TabStop = true;
+            radioPublic.Text = "Public";
+            radioPublic.UseVisualStyleBackColor = true;
             // 
             // label7
             // 
@@ -481,9 +483,9 @@
             Controls.Add(tickRobot);
             Controls.Add(tickChild);
             Controls.Add(label7);
-            Controls.Add(radioButton3);
-            Controls.Add(radioButton2);
-            Controls.Add(radioButton1);
+            Controls.Add(radioPublic);
+            Controls.Add(radioUnlisted);
+            Controls.Add(radioPrivate);
             Controls.Add(label6);
             Controls.Add(label5);
             Controls.Add(btnImageBrowser);
@@ -518,9 +520,9 @@
         private Button btnImageBrowser;
         private Label label5;
         private Label label6;
-        private RadioButton radioButton1;
-        private RadioButton radioButton2;
-        private RadioButton radioButton3;
+        private RadioButton radioPrivate;
+        private RadioButton radioUnlisted;
+        private RadioButton radioPublic;
         private Label label7;
         private CheckBox tickProduct;
         private CheckBox tickRobot;
