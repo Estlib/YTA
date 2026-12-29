@@ -44,8 +44,8 @@ namespace YTA
         //vars
 
         // // entryeditor
-        private Guid? _currentEntryID = null; //is nullable as program doesnt load specific entry and itsid on load
-        private EEMode isEntryMode = EEMode.Modeless;
+        public Guid? _currentEntryID = null; //is nullable as program doesnt load specific entry and itsid on load
+        public EEMode isEntryMode = EEMode.Modeless;
         private EEMode isPrefabMode = EEMode.Modeless;
         // // views
         private string lastView = "";

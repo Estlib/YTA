@@ -32,7 +32,7 @@ namespace YTA.DBDomain.Models
     {
         // YTA-specific data
         public Guid ID { get; set; } = Guid.NewGuid();
-        public int TableVersion { get; set; } = 3;
+        public int TableVersion { get; set; } = 3; //upd 4
         public DateTime YTAHandleTime_CreatedAt { get; set; }
         public DateTime YTAHandleTime_ModifiedAt { get; set; }
         public DateTime YTAHandleTime_PassedToYTAt { get; set; }
@@ -50,6 +50,9 @@ namespace YTA.DBDomain.Models
         public bool? SelfDeclaredMadeForKids { get; set; } = false;
         public bool? ContainsSyntheticMedia { get; set; } = false;
         public bool? HasPaidProductPlacement { get; set; } = false;
+        //public bool? AllowEmbedding { get; set; } = true;
+        //public bool? NotifySubscribers { get; set; } = true;
+
 
         // Things youtube api returns
 

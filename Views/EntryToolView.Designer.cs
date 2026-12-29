@@ -49,7 +49,7 @@
             tickRobot = new CheckBox();
             tickChild = new CheckBox();
             cboxCategory = new ComboBox();
-            label8 = new Label();
+            labelCategory = new Label();
             labelTitle = new Label();
             tboxTitle = new TextBox();
             label10 = new Label();
@@ -293,15 +293,15 @@
             cboxCategory.Size = new Size(419, 23);
             cboxCategory.TabIndex = 43;
             // 
-            // label8
+            // labelCategory
             // 
-            label8.AutoSize = true;
-            label8.ForeColor = Color.White;
-            label8.Location = new Point(354, 134);
-            label8.Name = "label8";
-            label8.Size = new Size(90, 15);
-            label8.TabIndex = 44;
-            label8.Text = "Select category:";
+            labelCategory.AutoSize = true;
+            labelCategory.ForeColor = Color.White;
+            labelCategory.Location = new Point(354, 134);
+            labelCategory.Name = "labelCategory";
+            labelCategory.Size = new Size(90, 15);
+            labelCategory.TabIndex = 44;
+            labelCategory.Text = "Select category:";
             // 
             // labelTitle
             // 
@@ -501,7 +501,7 @@
             Controls.Add(label10);
             Controls.Add(tboxTitle);
             Controls.Add(labelTitle);
-            Controls.Add(label8);
+            Controls.Add(labelCategory);
             Controls.Add(cboxCategory);
             Controls.Add(tickProduct);
             Controls.Add(tickRobot);
@@ -551,7 +551,7 @@
         private CheckBox tickProduct;
         private CheckBox tickRobot;
         private CheckBox tickChild;
-        private Label label8;
+        private Label labelCategory;
         private Label labelTitle;
         private TextBox tboxTitle;
         private Label label10;

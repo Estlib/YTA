@@ -40,6 +40,7 @@
             tickPlaylist.Name = "tickPlaylist";
             tickPlaylist.Size = new Size(88, 19);
             tickPlaylist.TabIndex = 0;
+            tickPlaylist.Tag = "playlist";
             tickPlaylist.Text = "name of list";
             tickPlaylist.UseVisualStyleBackColor = true;
             // 
@@ -51,6 +52,7 @@
             labelVideoCount.Name = "labelVideoCount";
             labelVideoCount.Size = new Size(50, 15);
             labelVideoCount.TabIndex = 1;
+            labelVideoCount.Tag = "playlist";
             labelVideoCount.Text = "0 videos";
             labelVideoCount.TextAlign = ContentAlignment.BottomRight;
             // 

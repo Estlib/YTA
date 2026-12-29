@@ -1363,6 +1363,7 @@ namespace YTA
             SizeGripStyle = SizeGripStyle.Hide;
             Text = "YTA - Youtube Transfer Assistant";
             FormClosing += Form1_FormClosing;
+            Load += Form1_Load;
             Resize += Form1_Resize;
             tabControl1.ResumeLayout(false);
             loginTab.ResumeLayout(false);

@@ -26,6 +26,7 @@ namespace YTA.DBDomain
         {
             using DBConfiguration conf = new DBConfiguration();
             conf.Database.EnsureCreated();
+
         }
     }
 }

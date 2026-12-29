@@ -15,6 +15,7 @@ namespace YTA.Views
 {
     public partial class EntryToolView : UserControl
     {
+        private readonly ContentController _contentController = new ContentController();
         public EntryToolView()
         {
             InitializeComponent();
@@ -248,7 +249,16 @@ namespace YTA.Views
             {
                 labelDescription.ForeColor = Color.White;
             }
-
+            var resultCat = cboxCategory.SelectedItem;
+            if (resultCat == null)
+            {
+                isSaveAllowed = false;
+                labelCategory.ForeColor = Color.Red;
+            }
+            else
+            {
+                labelCategory.ForeColor = Color.White;
+            }
 
             //block when errors are found
             if (isSaveAllowed == false)
@@ -268,6 +278,85 @@ namespace YTA.Views
                     return;
                 }
             }
+
+            //get lists
+            List<YTPlaylist> lists = new List<YTPlaylist>();
+            lists = FindSelectedLists(fboxPlaylists);
+            //get privacy
+            PrivacyType selected = PrivacyType.Undefined;
+            if (radioPrivate.Checked) { selected = PrivacyType.Private; }
+            else if (radioPublic.Checked) { selected = PrivacyType.Public; }
+            else if (radioUnlisted.Checked) { selected = PrivacyType.Unlisted; }
+            //form object
+            YTContent entryData = new YTContent()
+            {
+                ThisMediaIs = (MediaType)cboxMediaType.SelectedItem,
+                LocalVideoPath = tboxVideopath.Text,
+                LocalImagePath = tboxImagepath.Text,
+
+                Title = tboxTitle.Text,
+                Description = tboxDescription.Text,
+                VideoTags = tboxTags.Text,
+
+                CategoryID = cboxCategory.SelectedValue.ToString(),
+                Privacy = selected,
+
+                SelfDeclaredMadeForKids = tickChild.Checked,
+                ContainsSyntheticMedia = tickRobot.Checked,
+                HasPaidProductPlacement = tickProduct.Checked,
+
+                YTAHandleTime_ModifiedAt = DateTime.Now,
+                YTAHandleTime_PassedToYTAt = dateTimePicker1.Value,
+
+                ListsIds = string.Join(",", lists.Select(x => x.ListID)),
+                ListsNames = string.Join(", ", lists.Select(x => x.ListName)),
+            };
+            newui_2 parentForm = (newui_2)this.FindForm();
+            //what is view
+            EEMode entryMode = parentForm.isEntryMode;
+            if (entryMode == EEMode.Neither && parentForm._currentEntryID == null)
+            {
+                //create
+                try
+                {
+                    entryData.YTAHandleTime_CreatedAt = DateTime.Now;
+                    _contentController.Create(entryData);
+                    MessageBox.Show
+                        (
+                            "Entry created.",
+                            "Infos",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Information
+                        );
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show
+                        (
+                            $"Error on create\n\n{ex.Message}",
+                            "Infos",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Error
+                        );
+                    throw;
+                }
+            }
+        }
+
+        private List<YTPlaylist> FindSelectedLists(FlowLayoutPanel uiElement)
+        {
+            List<YTPlaylist> listsVideoBelongsTo = new List<YTPlaylist>();
+            foreach (Control cardlist in uiElement.Controls)
+            {
+                foreach (Control cardElement in cardlist.Controls)
+                {
+                    if (cardElement is CheckBox tick && tick.Checked && tick.Tag is YTPlaylist playlist)
+                    {
+                        listsVideoBelongsTo.Add(playlist);
+                    }
+                }
+            }
+            return listsVideoBelongsTo;
         }
     }
 }
