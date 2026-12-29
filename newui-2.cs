@@ -1,4 +1,5 @@
 ﻿using Google.Apis.YouTube.v3;
+using Google.Apis.YouTube.v3.Data;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -11,6 +12,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using YTA.Controllers;
 using YTA.DBDomain.Models;
+using YTA.ViewComponents;
 using YTA.Views;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.Window;
 
@@ -272,14 +274,24 @@ namespace YTA
             {
                 List<YTPlaylist> myLists = await _youtubeAPIController.GetLists();
                 _entryToolView.fboxPlaylists.Controls.Clear();
-
+                using HttpClient client = new HttpClient();
                 foreach (var list in myLists)
                 {
+                    using Stream stream = await client.GetStreamAsync(list.ListThumbLink);
+                    using Image image = Image.FromStream(stream);
                     //rewrite card display
 
+                    PlaylistSelector card = new PlaylistSelector();
+                    card.tickPlaylist.Text = list.ListName;
+                    card.labelVideoCount.Text = list.ListVideoCount +" video";
+                    if (list.ListVideoCount > 1)
+                    {
+                        card.labelVideoCount.Text += "s";
+                    }
+                    card.BackgroundImage = new Bitmap(image);
                     //Control card = ListCard(list);
                     //Control card2 = ListCard(list);
-                    //fboxPlaylists.Controls.Add(card);
+                    _entryToolView.fboxPlaylists.Controls.Add(card);
                     //fboxLists_PF.Controls.Add(card2);
                 }
             }
