@@ -194,29 +194,40 @@ namespace YTA
 
         private async void menuAccounts_YTLogOut_Click(object sender, EventArgs e)
         {
-            await _youtubeAPIController.DiscardYoutubeOAuthToken();
-            _mainView.channelTitleBig.Text = "none";
-            _mainView.labelChannelName.Text = ".";
-            _mainView.subCount.Text = "0";
-            _mainView.videoCount.Text = "0";
-            _mainView.channelViewCount.Text = "0";
-            _mainView.pictureBoxYT.Image?.Dispose();
-            _mainView.pictureBoxYT.Image = null;
-            //CONFIMPL - selectors for message box and/or action log
-            string title = "Warnings";
-            string message = "You are logged out.";
-            var result2 = MessageBox.Show(message, title, MessageBoxButtons.OK, MessageBoxIcon.Warning);
-
-            menuAccounts_YTLogin.Enabled = true;
-            menuAccounts_YTLogin.Text = "Log In";
-            menuAccounts_YTLogOut.Enabled = false;
-            //disable functions
-            menuEntries.Enabled = false;
-            menuPrefabs.Enabled = false;
-            menuTicker.Enabled = false;
-
-            PanelManager(lastView);
+            if (isEntryMode == EEMode.Modeless && isPrefabMode == EEMode.Modeless)
+            {
+                await YTLogOut_LogOutProcedure();
+            }
+            else
+            {
+                DialogResult buttonResult = MessageBox.Show
+                    (
+                        "An editor is open, do you want\nto go back and save your work?",
+                        "Check work",
+                        MessageBoxButtons.YesNo,
+                        MessageBoxIcon.Question
+                    );
+                if (buttonResult == DialogResult.No)
+                {
+                    isEntryMode = EEMode.Modeless;
+                    isPrefabMode = EEMode.Modeless;
+                    //DISCARD DATA
+                    await YTLogOut_LogOutProcedure();
+                }
+                else
+                {
+                    if (isEntryMode != EEMode.Modeless)
+                    {
+                        PanelManager("newEntry");
+                    }
+                    else if (isPrefabMode != EEMode.Modeless)
+                    {
+                        PanelManager("newPrefab");
+                    }
+                }
+            }
         }
+
 
         private void menuAccounts_QuickStats_Click(object sender, EventArgs e)
         {
@@ -254,6 +265,31 @@ namespace YTA
         }
 
         //funcs
+        private async Task YTLogOut_LogOutProcedure()
+        {
+            await _youtubeAPIController.DiscardYoutubeOAuthToken();
+            _mainView.channelTitleBig.Text = "none";
+            _mainView.labelChannelName.Text = ".";
+            _mainView.subCount.Text = "0";
+            _mainView.videoCount.Text = "0";
+            _mainView.channelViewCount.Text = "0";
+            _mainView.pictureBoxYT.Image?.Dispose();
+            _mainView.pictureBoxYT.Image = null;
+            //CONFIMPL - selectors for message box and/or action log
+            string title = "Warnings";
+            string message = "You are logged out.";
+            var result2 = MessageBox.Show(message, title, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+
+            menuAccounts_YTLogin.Enabled = true;
+            menuAccounts_YTLogin.Text = "Log In";
+            menuAccounts_YTLogOut.Enabled = false;
+            //disable functions
+            menuEntries.Enabled = false;
+            menuPrefabs.Enabled = false;
+            menuTicker.Enabled = false;
+
+            PanelManager("mainView");
+        }
         private void PanelManager(string viewAction)
         {
             /*pseudo begin*/
@@ -304,10 +340,10 @@ namespace YTA
             switch (viewAction)
             {
                 //unimplemented
+                case "newPrefab":
                 case "selectEntry":
                 case "editEntry":
                 case "deleteEntry":
-                case "createEntry":
                 //corresponding error
                 case "notImplemented":
                     MessageBox.Show
@@ -351,6 +387,7 @@ namespace YTA
                     isEntryMode = EEMode.Neither;
                     mainPanel.Controls.Add(_mainView);
                     break;
+                //entry creating
                 case "newEntry":
                     mainPanel.Controls.Add(_entryToolView);
                     break;
