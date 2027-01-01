@@ -51,6 +51,7 @@ namespace YTA
         private string lastView = "";
         private readonly MainView _mainView = new MainView();
         private readonly EntryToolView _entryToolView = new EntryToolView();
+        private readonly AllDataGridView _allDataGridView = new AllDataGridView();
         // // general
         private bool isYTAPIKeyPresent = false;
 
@@ -64,6 +65,7 @@ namespace YTA
 
             //ui boot
             InitializeComponent();
+            GetDataFromDB();
 
             //ui set
             //- enable or disable login menu option
@@ -283,7 +285,7 @@ namespace YTA
 
                     PlaylistSelector card = new PlaylistSelector();
                     card.tickPlaylist.Text = list.ListName;
-                    card.labelVideoCount.Text = list.ListVideoCount +" video";
+                    card.labelVideoCount.Text = list.ListVideoCount + " video";
                     if (list.ListVideoCount > 1)
                     {
                         card.labelVideoCount.Text += "s";
@@ -438,6 +440,10 @@ namespace YTA
                 case "newEntry":
                     mainPanel.Controls.Add(_entryToolView);
                     break;
+                //data view
+                case "dataView":
+                    mainPanel.Controls.Add(_allDataGridView);
+                    break;
 
                 //implementation unknown
                 default:
@@ -473,5 +479,86 @@ namespace YTA
             }
         }
 
+        private void fullDatagridToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            PanelManager("dataView");
+            lastView = "dataView";
+        }
+        public void GetDataFromDB()
+        {
+            List<YTContent> entries = _contentController.GetAll();
+            _allDataGridView.dataEntryDisplay.DataSource = null;
+            _allDataGridView.dataEntryDisplay.DataSource = entries;
+            string message = "";
+            string title = "Infos";
+            if (entries == null)
+            {
+                message = "Nothing was returned, is null";
+                var result = MessageBox.Show(message, title, MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            else if (entries.Count < 1)
+            {
+                message = "No entries found.";
+                var result = MessageBox.Show(message, title, MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+        }
+        public async void UploadEntryNow(object sender, EventArgs e)
+        {
+            YTContent? selected = _allDataGridView.dataEntryDisplay.CurrentRow?.DataBoundItem as YTContent;
+            if (selected == null)
+            {
+                string title = "Infos";
+                string message = $"Pick a thing, cant do thing without selecting a thing.";
+                var result = MessageBox.Show(message, title, MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            // missing validation
+            try
+            {
+                _allDataGridView.btnUploadNow.Enabled = false;
+                _allDataGridView.btnUploadNow.Text = "Wait..";
+
+                string videoID = await _youtubeAPIController.CreateContent(selected);
+                selected.VideoID = videoID;
+                selected.VideoLink = "https://www.youtube.com/watch?v=" + videoID;
+                selected.YTAHandleTime_ModifiedAt = DateTime.Now;
+                selected.YTAHandleTime_PassedToYTAt = DateTime.Now;
+                _contentController.Update(selected);
+                if (string.IsNullOrWhiteSpace(selected.LocalImagePath) == false)
+                {
+                    await _youtubeAPIController.ThumbnailUpload(videoID, selected.LocalImagePath);
+                }
+                string title = "Good";
+                string message = $"Upload completed, link:\n\n{selected.VideoLink}";
+                var result = MessageBox.Show(message, title, MessageBoxButtons.OK, MessageBoxIcon.Information);
+                GetDataFromDB();
+
+            }
+            catch (Exception ex)
+            {
+                string title = "Error";
+                string message = $"Upload failed, see why:\n\n{ex.Message}";
+                var result = MessageBox.Show(message, title, MessageBoxButtons.OK, MessageBoxIcon.Error);
+
+            }
+            finally
+            {
+                _allDataGridView.btnUploadNow.Text = "Upload immediately";
+                _allDataGridView.btnUploadNow.Enabled = true;
+            }
+        }
+        public void DeleteEntryRow(object sender, EventArgs e)
+        {
+            YTContent? selected = _allDataGridView.dataEntryDisplay.CurrentRow?.DataBoundItem as YTContent;
+            if (selected == null)
+            {
+                string title = "Infos";
+                string message = $"Pick a thing, cant do thing without selecting a thing.";
+                var result = MessageBox.Show(message, title, MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            _contentController.Delete(selected);
+            GetDataFromDB();
+        }
     }
 }

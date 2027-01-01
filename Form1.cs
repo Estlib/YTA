@@ -1044,6 +1044,10 @@ namespace YTA
         /// <param name="e">An <see cref="EventArgs"/> instance containing the event data.</param>
         private void btnDeleteRow_Click(object sender, EventArgs e)
         {
+            DialogResult checkYes = MessageBox.Show("Are you sure about that?", "John Cena", MessageBoxButtons.YesNo);
+            if (checkYes == DialogResult.Yes)
+            {
+
             YTContent? selected = dataEntryDisplay.CurrentRow?.DataBoundItem as YTContent;
             if (selected == null)
             {
@@ -1054,6 +1058,11 @@ namespace YTA
             }
             _contentController.Delete(selected);
             GetDataFromDB();
+            }
+            else
+            {
+                return;
+            }
         }
         /// <summary>
         /// Handles the <see cref="TabControl.SelectedIndexChanged"/> event for <c>tabControl1</c>. Updates the

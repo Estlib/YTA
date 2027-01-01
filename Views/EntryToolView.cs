@@ -341,6 +341,11 @@ namespace YTA.Views
                     throw;
                 }
             }
+            parentForm.GetDataFromDB();
+            //reset editor state
+
+            //reload
+
         }
 
         private List<YTPlaylist> FindSelectedLists(FlowLayoutPanel uiElement)

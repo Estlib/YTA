@@ -268,6 +268,7 @@
             fullDatagridToolStripMenuItem.Name = "fullDatagridToolStripMenuItem";
             fullDatagridToolStripMenuItem.Size = new Size(181, 22);
             fullDatagridToolStripMenuItem.Text = "Full Datagrid";
+            fullDatagridToolStripMenuItem.Click += fullDatagridToolStripMenuItem_Click;
             // 
             // refreshAllViewsToolStripMenuItem
             // 
@@ -282,6 +283,7 @@
             // 
             // uploadImmediatelyToolStripMenuItem
             // 
+            uploadImmediatelyToolStripMenuItem.Enabled = false;
             uploadImmediatelyToolStripMenuItem.Name = "uploadImmediatelyToolStripMenuItem";
             uploadImmediatelyToolStripMenuItem.Size = new Size(181, 22);
             uploadImmediatelyToolStripMenuItem.Text = "Upload Immediately";
