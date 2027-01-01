@@ -172,7 +172,7 @@ namespace YTA.Views
             {
                 isSaveAllowed = false;
             }
-            
+
             if (tboxDescription.Text.Length > 5000)
             {
                 isSaveAllowed = false;
@@ -362,6 +362,36 @@ namespace YTA.Views
                 }
             }
             return listsVideoBelongsTo;
+        }
+        //getter
+        internal string Get_tboxTagsText()
+        {
+            return tboxTags.Text;
+        }
+
+        internal string Get_tboxDescriptionText()
+        {
+            return tboxDescription.Text;
+        }
+
+        internal string Get_tboxTitleText()
+        {
+            return tboxTitle.Text;
+        }
+
+        internal bool Get_Radios()
+        {
+            return (radioPrivate.Checked == false && radioPublic.Checked == false && radioUnlisted.Checked == false);
+        }
+
+        internal bool Get_tboxVideopathText()
+        {
+            return string.IsNullOrEmpty(tboxVideopath.Text);
+        }
+
+        internal bool Get_tboxImagepathText()
+        {
+            return string.IsNullOrWhiteSpace(tboxImagepath.Text);
         }
     }
 }

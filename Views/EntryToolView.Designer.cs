@@ -81,6 +81,9 @@
             // 
             // cboxWhichPrefab
             // 
+            cboxWhichPrefab.BackColor = Color.FromArgb(64, 64, 64);
+            cboxWhichPrefab.FlatStyle = FlatStyle.Flat;
+            cboxWhichPrefab.ForeColor = Color.White;
             cboxWhichPrefab.FormattingEnabled = true;
             cboxWhichPrefab.Location = new Point(91, 0);
             cboxWhichPrefab.Name = "cboxWhichPrefab";
@@ -99,6 +102,9 @@
             // 
             // cboxMediaType
             // 
+            cboxMediaType.BackColor = Color.Gray;
+            cboxMediaType.FlatStyle = FlatStyle.Flat;
+            cboxMediaType.ForeColor = Color.White;
             cboxMediaType.FormattingEnabled = true;
             cboxMediaType.Location = new Point(463, 0);
             cboxMediaType.Name = "cboxMediaType";
@@ -118,6 +124,11 @@
             // 
             // dateTimePicker1
             // 
+            dateTimePicker1.CalendarForeColor = Color.White;
+            dateTimePicker1.CalendarMonthBackground = Color.FromArgb(64, 64, 64);
+            dateTimePicker1.CalendarTitleBackColor = Color.Tomato;
+            dateTimePicker1.CalendarTitleForeColor = Color.FromArgb(64, 64, 64);
+            dateTimePicker1.CalendarTrailingForeColor = Color.Brown;
             dateTimePicker1.CustomFormat = "yyyy-MM-dd HH:mm";
             dateTimePicker1.Format = DateTimePickerFormat.Custom;
             dateTimePicker1.Location = new Point(649, 0);
@@ -155,6 +166,9 @@
             // 
             // tboxVideopath
             // 
+            tboxVideopath.BackColor = Color.Gray;
+            tboxVideopath.BorderStyle = BorderStyle.FixedSingle;
+            tboxVideopath.ForeColor = Color.White;
             tboxVideopath.Location = new Point(3, 155);
             tboxVideopath.Name = "tboxVideopath";
             tboxVideopath.PlaceholderText = "Video location on disk";
@@ -163,6 +177,9 @@
             // 
             // tboxImagepath
             // 
+            tboxImagepath.BackColor = Color.Gray;
+            tboxImagepath.BorderStyle = BorderStyle.FixedSingle;
+            tboxImagepath.ForeColor = SystemColors.Window;
             tboxImagepath.Location = new Point(168, 155);
             tboxImagepath.Name = "tboxImagepath";
             tboxImagepath.PlaceholderText = "Thumbnail location on disk";
@@ -287,6 +304,9 @@
             // 
             // cboxCategory
             // 
+            cboxCategory.BackColor = Color.Gray;
+            cboxCategory.FlatStyle = FlatStyle.Flat;
+            cboxCategory.ForeColor = Color.White;
             cboxCategory.FormattingEnabled = true;
             cboxCategory.Location = new Point(354, 155);
             cboxCategory.Name = "cboxCategory";
@@ -471,12 +491,16 @@
             // 
             // btnAddEntry
             // 
+            btnAddEntry.BackColor = Color.DimGray;
+            btnAddEntry.FlatAppearance.MouseOverBackColor = Color.Tomato;
+            btnAddEntry.FlatStyle = FlatStyle.Flat;
+            btnAddEntry.ForeColor = Color.White;
             btnAddEntry.Location = new Point(698, 576);
             btnAddEntry.Name = "btnAddEntry";
             btnAddEntry.Size = new Size(75, 23);
             btnAddEntry.TabIndex = 61;
             btnAddEntry.Text = "Add Entry";
-            btnAddEntry.UseVisualStyleBackColor = true;
+            btnAddEntry.UseVisualStyleBackColor = false;
             btnAddEntry.Click += btnAddEntry_Click;
             // 
             // EntryToolView

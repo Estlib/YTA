@@ -407,6 +407,8 @@ namespace YTA
 
                 //Exit
                 case "exitYTA":
+                    isEntryMode = CheckEmptyEditor();
+                    //same for prefab
                     if (isEntryMode == EEMode.Modeless && isPrefabMode == EEMode.Modeless)
                     {
                         Application.Exit();
@@ -433,11 +435,11 @@ namespace YTA
                 //Main view (same as onload)
                 case "onLoad":
                 case "mainView":
-                    isEntryMode = EEMode.Neither;
                     mainPanel.Controls.Add(_mainView);
                     break;
                 //entry creating
                 case "newEntry":
+                    isEntryMode = EEMode.Neither;
                     mainPanel.Controls.Add(_entryToolView);
                     break;
                 //data view
@@ -457,6 +459,42 @@ namespace YTA
                     break;
             }
         }
+
+        private EEMode CheckEmptyEditor()
+        {
+            bool hasdata = false;
+            //check if tboxTags.Text.Length > 0
+            //check if tboxDescription.Text.Length > 0
+            //check if tboxTitle.Text.Length > 0
+            //check if radioPrivate.Checked == false && radioPublic.Checked == false && radioUnlisted.Checked == false
+            //check if string.IsNullOrWhiteSpace(tboxVideopath.Text) == true
+            //check if string.IsNullOrWhiteSpace(tboxImagepath.Text) == true
+            //listIDs //listNames
+            if (
+                _entryToolView.Get_tboxTagsText().Length > 0 ||
+                _entryToolView.Get_tboxDescriptionText().Length > 0 ||
+                _entryToolView.Get_tboxTitleText().Length > 0 ||
+                !_entryToolView.Get_Radios() ||
+                !_entryToolView.Get_tboxVideopathText() ||
+                !_entryToolView.Get_tboxImagepathText() 
+                )
+            {
+                hasdata = true;
+            }
+            else
+            {
+                hasdata = false;
+            }
+            if (hasdata)
+            {
+                return EEMode.Neither;
+            }
+            else 
+            {
+                return EEMode.Modeless;
+            }
+        }
+
         private void LoadChannelThumbnail(string avatarLink)
         {
             if (string.IsNullOrWhiteSpace(avatarLink))
@@ -560,5 +598,6 @@ namespace YTA
             _contentController.Delete(selected);
             GetDataFromDB();
         }
+
     }
 }
